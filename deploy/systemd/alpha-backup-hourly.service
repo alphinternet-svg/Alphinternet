@@ -1,0 +1,26 @@
+[Unit]
+Description=Alpha Network hourly PostgreSQL, Redis and configuration backup
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+Group=root
+WorkingDirectory=/opt/alpha-network
+EnvironmentFile=/etc/alpha-network/backup.env
+ExecStart=/usr/bin/bash /opt/alpha-network/deploy/scripts/backup-alpha-production.sh --tier hourly
+UMask=0077
+TimeoutStartSec=2h
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/backups/alpha-network
+NoNewPrivileges=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6

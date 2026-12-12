@@ -1,0 +1,12 @@
+[Unit]
+Description=Run Alpha Network daily backups
+
+[Timer]
+OnCalendar=*-*-* 02:15:00
+Persistent=true
+RandomizedDelaySec=10m
+AccuracySec=1m
+Unit=alpha-backup-daily.service
+
+[Install]
+WantedBy=timers.target

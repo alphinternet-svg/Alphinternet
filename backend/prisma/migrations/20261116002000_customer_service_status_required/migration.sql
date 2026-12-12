@@ -1,0 +1,7 @@
+UPDATE "CustomerService"
+SET "status" = 'PENDING_ACTIVATION'
+WHERE "status" IS NULL;
+
+ALTER TABLE "CustomerService"
+    ALTER COLUMN "status" SET DEFAULT 'PENDING_ACTIVATION',
+    ALTER COLUMN "status" SET NOT NULL;

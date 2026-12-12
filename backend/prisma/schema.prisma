@@ -1,0 +1,3012 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum CustomerType {
+  HOME
+  SME
+  CORPORATE
+  RESELLER
+}
+
+enum ResellerTier {
+  MASTER_DISTRIBUTOR
+  ZONAL_RESELLER
+  SUB_RESELLER
+}
+
+enum ResellerStatus {
+  ACTIVE
+  SUSPENDED
+  INACTIVE
+}
+
+enum ResellerWalletEntryType {
+  TOPUP_CREDIT
+  SUBCLIENT_ACTIVATION_DEBIT
+  SUBCLIENT_RENEWAL_DEBIT
+  COMMISSION_CREDIT
+  REFUND_CREDIT
+  MANUAL_ADJUSTMENT
+}
+
+enum ResellerWalletReferenceType {
+  PAYMENT
+  CUSTOMER_SERVICE
+  SUB_RESELLER_TRANSFER
+  ADMIN_ADJUSTMENT
+}
+
+enum CustomerStatus {
+  ACTIVE
+  PENDING
+  SUSPENDED
+  DISCONNECTED
+  INACTIVE
+}
+
+enum LeadStatus {
+  NEW
+  ASSIGNED
+  CONTACTED
+  QUALIFIED
+  NEGOTIATION
+  QUOTATION
+  FOLLOW_UP
+  WON
+  LOST
+}
+
+enum ConnectionRequestStatus {
+  RECEIVED
+  UNDER_REVIEW
+  APPROVED
+  SCHEDULED
+  INSTALLING
+  COMPLETED
+  REJECTED
+  CANCELLED
+}
+
+enum ServiceLifecycleStatus {
+  PENDING_ACTIVATION
+  ACTIVE
+  GRACE_PERIOD
+  SUSPENDED
+  TERMINATED
+}
+
+enum BillingEventType {
+  CYCLE_EVALUATED
+  GRACE_ENTERED
+  AUTO_SUSPENDED
+  PAYMENT_REACTIVATED
+  MANUAL_EXTENSION
+}
+
+enum AttendanceStatus {
+  PRESENT
+  LATE
+  HALF_DAY
+  ABSENT
+  ON_LEAVE
+  FIELD_DUTY
+}
+
+enum LeaveStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  CANCELLED
+}
+
+enum LeaveType {
+  CASUAL
+  SICK
+  EARNED
+  UNPAID
+}
+
+enum PayrollCycleStatus {
+  DRAFT
+  GENERATED
+  APPROVED
+  PAID
+}
+
+enum RequisitionStatus {
+  SUBMITTED
+  TEAM_LEAD_APPROVED
+  FINANCE_APPROVED
+  DISBURSED
+  REJECTED
+}
+
+enum FieldExpenseCategory {
+  TRANSPORT
+  FOOD
+  EMERGENCY_PARTS
+  OTHER
+}
+
+enum AssetCustodyStatus {
+  ISSUED
+  CONSUMED
+  RETURNED
+  DAMAGED
+}
+
+enum TechnicianMaterialTransactionType {
+  ISSUED_FROM_STORE
+  CONSUMED_ON_TICKET
+  RETURNED_TO_STORE
+  DAMAGED
+}
+
+enum EmployeeStatus {
+  NEW
+  ACTIVE
+  ON_LEAVE
+  SUSPENDED
+  INACTIVE
+  TERMINATED
+}
+
+enum TicketStatus {
+  NEW
+  OPEN
+  DIAGNOSING
+  ASSIGNED
+  IN_PROGRESS
+  WAITING_MATERIAL
+  RESOLVED
+  CUSTOMER_CONFIRMATION
+  CLOSED
+  REOPENED
+  ESCALATED
+  CANCELLED
+  ON_HOLD
+}
+
+enum InvoiceStatus {
+  DRAFT
+  DUE
+  REMINDER
+  GRACE_PERIOD
+  SUSPENDED
+  PAID
+  FAILED
+  VOID
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+  REFUNDED
+}
+
+enum PaymentGatewayProvider {
+  BKASH
+  NAGAD
+  SSLCOMMERZ
+  MANUAL_CASH
+}
+
+enum PaymentIntentStatus {
+  INITIATED
+  PENDING_GATEWAY
+  NEEDS_RECONCILIATION
+  REFUND_PENDING
+  VERIFIED
+  FAILED
+  EXPIRED
+  REFUNDED
+}
+
+enum WalletTransactionType {
+  CREDIT
+  DEBIT
+}
+
+enum InventoryStatus {
+  IN_STOCK
+  LOW_STOCK
+  OUT_OF_STOCK
+}
+
+enum MaterialRequestStatus {
+  REQUESTED
+  PENDING_APPROVAL
+  APPROVED
+  ISSUED
+  REJECTED
+  RETURNED
+  RESERVED
+  CONSUMED
+  CANCELLED
+}
+
+enum FieldJobStatus {
+  PENDING
+  ASSIGNED
+  SCHEDULED
+  IN_PROGRESS
+  WAITING_MATERIAL
+  COMPLETED
+  CANCELLED
+}
+
+enum CampaignStatus {
+  DRAFT
+  SCHEDULED
+  ACTIVE
+  EXPIRED
+}
+
+enum WebsiteStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum AuditAction {
+  CREATE
+  UPDATE
+  DELETE
+  ASSIGN
+  STATUS_CHANGE
+  APPROVAL
+  PAYMENT
+  CAMPAIGN_TOGGLE
+  EMPLOYEE_TERMINATION
+  RBAC_CHANGE
+  EMPLOYEE_PROMOTION
+  EMPLOYEE_TRANSFER
+  OTHER
+}
+
+enum CoverageStatus {
+  ACTIVE
+  COMING_SOON
+  NOT_AVAILABLE
+}
+
+enum SupportStage {
+  HOME_SUPPORT_L1
+  CORPORATE_SME_L1_SYSTEM_ENGINEER
+  NOC_L2
+  CORE_L3
+  POP_ENGINEER
+  TECHNICIAN
+}
+
+enum InventoryMovementType {
+  RECEIPT
+  ISSUE
+  RETURN
+  ADJUSTMENT
+  TRANSFER
+  CONSUMPTION
+  TRANSFER_IN
+  TRANSFER_OUT
+}
+
+enum IpFamily {
+  IPV4
+  IPV6
+}
+
+enum IpAddressFamily {
+  IPV4
+  IPV6
+}
+
+enum PrefixAllocationRole {
+  ROOT_RIR_BLOCK
+  POP_AGGREGATE
+  DYNAMIC_POOL
+  STATIC_SUBSCRIBER
+  PD_DELEGATION
+  INFRA_LOOPBACK
+}
+
+enum IpPrefixStatus {
+  AVAILABLE
+  ALLOCATED
+  RESERVED
+  QUARANTINED
+}
+
+enum IpAddressStatus {
+  AVAILABLE
+  RESERVED
+  ASSIGNED
+  UNAVAILABLE
+}
+
+enum IpAllocationStrategy {
+  FIRST_AVAILABLE
+  LAST_AVAILABLE
+}
+
+enum IpAssignmentAction {
+  CREATED
+  RESERVED
+  ASSIGNED
+  RELEASED
+  REASSIGNED
+  EXPIRED
+}
+
+enum OltStatus {
+  ACTIVE
+  INACTIVE
+  MAINTENANCE
+  OFFLINE
+}
+
+enum PonPortStatus {
+  ACTIVE
+  INACTIVE
+  FULL
+  DEGRADED
+}
+
+enum OnuStatus {
+  IN_STOCK
+  ASSIGNED
+  PROVISIONED
+  FAULTY
+  SUSPENDED
+  DECOMMISSIONED
+}
+
+enum OnuAssignmentAction {
+  ASSIGNED
+  REPLACED
+  RELEASED
+  REACTIVATED
+  SUSPENDED
+}
+
+enum OnuProvisioningState {
+  UNREGISTERED
+  PROVISIONED
+  DEPROVISIONED
+  FAILED
+}
+
+enum OpticalSignalStatus {
+  HEALTHY
+  WARNING_HIGH_ATTENUATION
+  CRITICAL_LOS
+  DYING_GASP_POWER_OFF
+  UNREACHABLE
+}
+
+enum NetworkAlertSource {
+  ZABBIX
+  SNMP_OPTICAL
+  SYSLOG_TRAP
+}
+
+enum NetworkAlertSeverity {
+  INFO
+  WARNING
+  AVERAGE
+  HIGH
+  DISASTER
+}
+
+enum NetworkAlertProblemState {
+  PROBLEM
+  RESOLVED
+}
+
+model Department {
+  id                             String                 @id @default(uuid())
+  code                           String?                @unique
+  name                           String                 @unique
+  manager_id                     String?
+  manager                        Employee?              @relation("DepartmentManager", fields: [manager_id], references: [id])
+  description                    String?
+  active                         Boolean                @default(true)
+  createdAt                      DateTime               @default(now()) @map("created_at")
+  updatedAt                      DateTime               @updatedAt @map("updated_at")
+  deletedAt                      DateTime?              @map("deleted_at")
+  teams                          Team[]
+  employees                      Employee[]
+  rosters                        DepartmentRoster[]
+  ticket_assignments             TicketAssignment[]
+  scoped_delegations             PermissionDelegation[]
+  promotions_previous_department EmployeePromotion[]    @relation("PromotionPreviousDepartment")
+  promotions_new_department      EmployeePromotion[]    @relation("PromotionNewDepartment")
+  transfers_previous_department  EmployeeTransfer[]     @relation("TransferPreviousDepartment")
+  transfers_new_department       EmployeeTransfer[]     @relation("TransferNewDepartment")
+
+  @@index([active])
+}
+
+model Team {
+  id                       String                 @id @default(uuid())
+  code                     String?                @unique
+  name                     String                 @unique
+  department               Department             @relation(fields: [department_id], references: [id])
+  department_id            String
+  manager_id               String?
+  manager                  Employee?              @relation("TeamManager", fields: [manager_id], references: [id])
+  members                  Employee[]
+  tickets                  Ticket[]
+  ticket_assignments       TicketAssignment[]
+  escalations_from         TicketEscalation[]     @relation("TicketEscalationFromTeam")
+  escalations_to           TicketEscalation[]     @relation("TicketEscalationToTeam")
+  sla_policies             SlaPolicy[]            @relation("SlaPolicyEscalationTeam")
+  sla_escalation_steps     SlaEscalationStep[]    @relation("SlaEscalationStepTeam")
+  scoped_delegations       PermissionDelegation[]
+  promotions_previous_team EmployeePromotion[]    @relation("PromotionPreviousTeam")
+  promotions_new_team      EmployeePromotion[]    @relation("PromotionNewTeam")
+  transfers_previous_team  EmployeeTransfer[]     @relation("TransferPreviousTeam")
+  transfers_new_team       EmployeeTransfer[]     @relation("TransferNewTeam")
+  active                   Boolean                @default(true)
+  createdAt                DateTime               @default(now()) @map("created_at")
+  updatedAt                DateTime               @updatedAt @map("updated_at")
+  deletedAt                DateTime?              @map("deleted_at")
+
+  @@index([department_id])
+  @@index([manager_id])
+}
+
+model Designation {
+  id                  String              @id @default(uuid())
+  name                String              @unique
+  level               String?
+  department          String?
+  active              Boolean             @default(true)
+  createdAt           DateTime            @default(now()) @map("created_at")
+  updatedAt           DateTime            @updatedAt @map("updated_at")
+  deletedAt           DateTime?           @map("deleted_at")
+  employees           Employee[]
+  promotions_previous EmployeePromotion[] @relation("PromotionPreviousDesignation")
+  promotions_new      EmployeePromotion[] @relation("PromotionNewDesignation")
+  transfers_previous  EmployeeTransfer[]  @relation("TransferPreviousDesignation")
+  transfers_new       EmployeeTransfer[]  @relation("TransferNewDesignation")
+
+  @@index([active])
+}
+
+model Level {
+  id                  String              @id @default(uuid())
+  name                String              @unique
+  rank                Int
+  description         String?
+  active              Boolean             @default(true)
+  createdAt           DateTime            @default(now()) @map("created_at")
+  updatedAt           DateTime            @updatedAt @map("updated_at")
+  deletedAt           DateTime?           @map("deleted_at")
+  employees           Employee[]
+  promotions_previous EmployeePromotion[] @relation("PromotionPreviousLevel")
+  promotions_new      EmployeePromotion[] @relation("PromotionNewLevel")
+
+  @@index([rank])
+}
+
+model Role {
+  id             String           @id @default(uuid())
+  code           String?          @unique
+  name           String           @unique
+  scope          String?
+  description    String?
+  active         Boolean          @default(true)
+  createdAt      DateTime         @default(now()) @map("created_at")
+  updatedAt      DateTime         @updatedAt @map("updated_at")
+  deletedAt      DateTime?        @map("deleted_at")
+  permissions    RolePermission[]
+  employee_roles EmployeeRole[]
+}
+
+model Permission {
+  id                   String                 @id @default(uuid())
+  name                 String                 @unique
+  module               String?
+  action               String?
+  area                 String?
+  description          String?
+  active               Boolean                @default(true)
+  createdAt            DateTime               @default(now()) @map("created_at")
+  updatedAt            DateTime               @updatedAt @map("updated_at")
+  deletedAt            DateTime?              @map("deleted_at")
+  roles                RolePermission[]
+  employee_permissions EmployeePermission[]
+  delegations          PermissionDelegation[]
+}
+
+model RolePermission {
+  role_id       String
+  permission_id String
+  createdAt     DateTime   @default(now()) @map("created_at")
+  role          Role       @relation(fields: [role_id], references: [id], onDelete: Cascade)
+  permission    Permission @relation(fields: [permission_id], references: [id], onDelete: Cascade)
+
+  @@id([role_id, permission_id])
+  @@index([permission_id])
+}
+
+model User {
+  id            String    @id @default(uuid())
+  email         String    @unique
+  password_hash String?
+  username      String?   @unique
+  is_active     Boolean   @default(true)
+  last_login_at DateTime?
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+  deletedAt     DateTime? @map("deleted_at")
+  employee      Employee?
+}
+
+model Employee {
+  id                                String                      @id @default(uuid())
+  business_id                       String                      @unique
+  user_id                           String?                     @unique
+  user                              User?                       @relation(fields: [user_id], references: [id])
+  full_name                         String
+  mobile                            String?
+  email                             String?
+  password_hash                     String?
+  last_login_at                     DateTime?
+  department_id                     String?
+  department                        Department?                 @relation(fields: [department_id], references: [id])
+  team_id                           String?
+  team                              Team?                       @relation(fields: [team_id], references: [id])
+  designation_id                    String?
+  designation                       Designation?                @relation(fields: [designation_id], references: [id])
+  level_id                          String?
+  level                             Level?                      @relation(fields: [level_id], references: [id])
+  status                            EmployeeStatus              @default(NEW)
+  access_state                      String?                     @default("ACTIVE")
+  session_revoked                   Boolean                     @default(false)
+  vpn_access_revoked                Boolean                     @default(false)
+  panel_access_revoked              Boolean                     @default(false)
+  external_access_allowed           Boolean                     @default(false)
+  vpn_required                      Boolean                     @default(true)
+  photo_url                         String?
+  joined_at                         DateTime?
+  terminated_at                     DateTime?
+  createdAt                         DateTime                    @default(now()) @map("created_at")
+  updatedAt                         DateTime                    @updatedAt @map("updated_at")
+  deletedAt                         DateTime?                   @map("deleted_at")
+  roles                             EmployeeRole[]
+  permissions                       EmployeePermission[]
+  history                           EmployeeHistory[]           @relation("EmployeeHistorySubject")
+  history_actions                   EmployeeHistory[]           @relation("EmployeeHistoryActor")
+  permissions_granted               EmployeePermission[]        @relation("EmployeePermissionGrantor")
+  roles_granted                     EmployeeRole[]              @relation("EmployeeRoleGrantor")
+  role_history                      EmployeeRoleHistory[]       @relation("EmployeeRoleHistorySubject")
+  role_history_actions              EmployeeRoleHistory[]       @relation("EmployeeRoleHistoryActor")
+  promotions                        EmployeePromotion[]         @relation("EmployeePromotionSubject")
+  promotions_approved               EmployeePromotion[]         @relation("PromotionApprover")
+  promotions_created                EmployeePromotion[]         @relation("PromotionCreator")
+  transfers                         EmployeeTransfer[]          @relation("EmployeeTransferSubject")
+  transfers_approved                EmployeeTransfer[]          @relation("TransferApprover")
+  transfers_created                 EmployeeTransfer[]          @relation("TransferCreator")
+  managed_teams                     Team[]                      @relation("TeamManager")
+  managed_departments               Department[]                @relation("DepartmentManager")
+  lead_assignments                  LeadAssignment[]            @relation("LeadAssignmentEmployee")
+  ticket_assignments                TicketAssignment[]
+  ticket_assignments_made           TicketAssignment[]          @relation("TicketAssignmentAssignedBy")
+  ticket_status_changes             TicketStatusHistory[]       @relation("TicketStatusChangedBy")
+  ticket_escalations_from           TicketEscalation[]          @relation("TicketEscalationFromEmployee")
+  ticket_confirmations_contacted    CustomerConfirmation[]      @relation("TicketConfirmationContactedBy")
+  tickets_assigned                  Ticket[]                    @relation("TicketAssignee")
+  ticket_escalations                TicketEscalation[]
+  field_jobs_as_engineer            FieldJob[]                  @relation("FieldJobEngineer")
+  pops_engineered                   Pop[]                       @relation("PopEngineer")
+  ticket_messages                   TicketMessage[]             @relation("TicketMessageSender")
+  ticket_remarks                    TicketRemark[]              @relation("TicketRemarkAuthor")
+  technician_profile                Technician?
+  inventory_transactions            InventoryTransaction[]
+  material_requests_requested       MaterialRequest[]           @relation("MaterialRequestRequester")
+  material_requests_approved        MaterialRequest[]           @relation("MaterialRequestApprover")
+  material_requests_issued          MaterialRequest[]           @relation("MaterialRequestIssuer")
+  inventory_reservations_created    InventoryReservation[]      @relation("InventoryReservationCreator")
+  inventory_reservations_released   InventoryReservation[]      @relation("InventoryReservationReleaser")
+  inventory_transfers_moved         InventoryTransfer[]         @relation("InventoryTransferMover")
+  communication_logs                CommunicationLog[]
+  permission_delegations_granted    PermissionDelegation[]      @relation("PermissionDelegationGrantor")
+  permission_delegations_received   PermissionDelegation[]      @relation("PermissionDelegationRecipient")
+  audit_logs                        AuditLog[]
+  sessions                          EmployeeSession[]
+  customer_invitations              CustomerInvitation[]        @relation("CustomerInvitationCreator")
+  attendances                       Attendance[]
+  roster_assignments                DepartmentRoster[]        @relation("RosterEmployee")
+  roster_entries_created            DepartmentRoster[]        @relation("RosterCreatedBy")
+  leave_requests                    LeaveRequest[]              @relation("LeaveRequestEmployee")
+  leave_reviews                     LeaveRequest[]              @relation("LeaveRequestDecider")
+  payroll_slips                     PayrollSlip[]
+  payroll_runs_generated            PayrollRun[]                @relation("PayrollRunGenerator")
+  payroll_runs_approved             PayrollRun[]                @relation("PayrollRunApprover")
+  assets                            EmployeeAsset[]
+  compensations                     EmployeeCompensation[]
+  wallet_transactions               WalletTransaction[]
+  reseller_wallet_transactions      ResellerWalletTransaction[] @relation("ResellerWalletTransactionCreator")
+  field_expenses_requested          FieldExpenseRequisition[]   @relation("FieldExpenseRequester")
+  field_expenses_team_lead_approved FieldExpenseRequisition[]   @relation("FieldExpenseTeamLeadApprover")
+  field_expenses_finance_approved   FieldExpenseRequisition[]   @relation("FieldExpenseFinanceApprover")
+  field_expenses_approved           FieldExpenseRequisition[]   @relation("FieldExpenseApprover")
+  field_expenses_disbursed          FieldExpenseRequisition[]   @relation("FieldExpenseDisburser")
+  technician_materials_recorded     TechnicianMaterialLedger[]  @relation("TechnicianMaterialRecorder")
+  Lead                              Lead[]
+
+  @@index([department_id])
+  @@index([team_id])
+  @@index([designation_id])
+  @@index([level_id])
+  @@index([status])
+}
+
+model Attendance {
+  id           String           @id @default(uuid())
+  employee_id  String
+  employee     Employee         @relation(fields: [employee_id], references: [id], onDelete: Cascade)
+  work_date    DateTime         @db.Date
+  check_in_at  DateTime?
+  check_out_at DateTime?
+  check_in_geo Json?
+  status       AttendanceStatus @default(PRESENT)
+  source       String
+  latitude     Decimal?         @db.Decimal(9, 6)
+  longitude    Decimal?         @db.Decimal(9, 6)
+  office_ip    String?
+  notes        String?
+  createdAt    DateTime         @default(now()) @map("created_at")
+  updatedAt    DateTime         @updatedAt @map("updated_at")
+
+  @@unique([employee_id, work_date])
+  @@index([work_date, source])
+}
+
+model DepartmentRoster {
+  id            String     @id @default(uuid())
+  department_id String
+  department    Department @relation(fields: [department_id], references: [id], onDelete: Cascade)
+  employee_id   String
+  employee      Employee   @relation("RosterEmployee", fields: [employee_id], references: [id], onDelete: Cascade)
+  work_date     DateTime   @db.Date
+  shift_name    String     @db.VarChar(80)
+  start_time    String?    @db.VarChar(5)
+  end_time      String?    @db.VarChar(5)
+  notes         String?    @db.Text
+  created_by_id String
+  created_by    Employee   @relation("RosterCreatedBy", fields: [created_by_id], references: [id])
+  createdAt     DateTime   @default(now()) @map("created_at")
+  updatedAt     DateTime   @updatedAt @map("updated_at")
+
+  @@unique([employee_id, work_date])
+  @@index([department_id, work_date])
+}
+
+model LeaveRequest {
+  id             String      @id @default(uuid())
+  employee_id    String
+  employee       Employee    @relation("LeaveRequestEmployee", fields: [employee_id], references: [id], onDelete: Cascade)
+  leave_type     LeaveType
+  start_date     DateTime    @db.Date
+  end_date       DateTime    @db.Date
+  days_count     Int         @default(1)
+  reason         String?
+  status         LeaveStatus @default(PENDING)
+  reviewed_by_id String?
+  reviewed_by    Employee?   @relation("LeaveRequestDecider", fields: [reviewed_by_id], references: [id], onDelete: SetNull)
+  reviewed_at    DateTime?
+  decision_note  String?
+  createdAt      DateTime    @default(now()) @map("created_at")
+  updatedAt      DateTime    @updatedAt @map("updated_at")
+
+  @@index([employee_id, status, start_date])
+  @@index([status, start_date])
+}
+
+model PayrollSlip {
+  id                     String                    @id @default(uuid())
+  employee_id            String
+  employee               Employee                  @relation(fields: [employee_id], references: [id], onDelete: Cascade)
+  month                  String
+  base_salary            Decimal                   @map("basic") @db.Decimal(12, 2)
+  allowances             Decimal                   @default(0) @db.Decimal(12, 2)
+  overtime_amount        Decimal                   @default(0) @db.Decimal(12, 2)
+  reimbursement_amount   Decimal                   @default(0) @db.Decimal(12, 2)
+  unpaid_leave_days      Int                       @default(0)
+  unpaid_leave_deduction Decimal                   @default(0) @db.Decimal(12, 2)
+  commission             Decimal                   @default(0) @db.Decimal(12, 2)
+  deductions             Decimal                   @default(0) @db.Decimal(12, 2)
+  net_payable            Decimal                   @db.Decimal(12, 2)
+  status                 PayrollCycleStatus        @default(GENERATED)
+  idempotency_key        String                    @unique
+  payroll_run_id         String?
+  payroll_run            PayrollRun?               @relation(fields: [payroll_run_id], references: [id], onDelete: SetNull)
+  expense_requisitions   FieldExpenseRequisition[]
+  commission_sales_count Int                       @default(0)
+  commission_rate        Decimal                   @default(0) @db.Decimal(12, 2)
+  late_days              Int                       @default(0)
+  late_deduction_rate    Decimal                   @default(0) @db.Decimal(12, 2)
+  generated_by           String?
+  paid_at                DateTime?
+  createdAt              DateTime                  @default(now()) @map("created_at")
+  updatedAt              DateTime                  @updatedAt @map("updated_at")
+
+  @@unique([employee_id, month])
+  @@index([month])
+  @@index([payroll_run_id])
+  @@map("Payroll")
+}
+
+model PayrollRun {
+  id              String             @id @default(uuid())
+  cycle_month     String             @unique
+  status          PayrollCycleStatus @default(DRAFT)
+  idempotency_key String             @unique
+  generated_by_id String?
+  generated_by    Employee?          @relation("PayrollRunGenerator", fields: [generated_by_id], references: [id], onDelete: SetNull)
+  approved_by_id  String?
+  approved_by     Employee?          @relation("PayrollRunApprover", fields: [approved_by_id], references: [id], onDelete: SetNull)
+  approved_at     DateTime?
+  paid_at         DateTime?
+  slips           PayrollSlip[]
+  createdAt       DateTime           @default(now()) @map("created_at")
+  updatedAt       DateTime           @updatedAt @map("updated_at")
+
+  @@index([status, cycle_month])
+}
+
+model FieldExpenseRequisition {
+  id                       String               @id @default(uuid())
+  employee_id              String
+  employee                 Employee             @relation("FieldExpenseRequester", fields: [employee_id], references: [id], onDelete: Cascade)
+  ticket_id                String?
+  ticket                   Ticket?              @relation(fields: [ticket_id], references: [id], onDelete: SetNull)
+  category                 FieldExpenseCategory
+  amount                   Decimal              @db.Decimal(12, 2)
+  description              String
+  receipt_url              String?
+  status                   RequisitionStatus    @default(SUBMITTED)
+  idempotency_key          String?              @unique
+  team_lead_approved_by_id String?
+  team_lead_approved_by    Employee?            @relation("FieldExpenseTeamLeadApprover", fields: [team_lead_approved_by_id], references: [id], onDelete: SetNull)
+  finance_approved_by_id   String?
+  finance_approved_by      Employee?            @relation("FieldExpenseFinanceApprover", fields: [finance_approved_by_id], references: [id], onDelete: SetNull)
+  approved_by_id           String?
+  approved_by              Employee?            @relation("FieldExpenseApprover", fields: [approved_by_id], references: [id], onDelete: SetNull)
+  disbursed_by_id          String?
+  disbursed_by             Employee?            @relation("FieldExpenseDisburser", fields: [disbursed_by_id], references: [id], onDelete: SetNull)
+  payroll_id               String?
+  payroll                  PayrollSlip?         @relation(fields: [payroll_id], references: [id], onDelete: SetNull)
+  disbursed_at             DateTime?
+  createdAt                DateTime             @default(now()) @map("created_at")
+  updatedAt                DateTime             @updatedAt @map("updated_at")
+
+  @@index([employee_id, status, createdAt])
+  @@index([ticket_id])
+  @@index([status, createdAt])
+  @@index([payroll_id])
+}
+
+model EmployeeCompensation {
+  id             String   @id @default(uuid())
+  employee_id    String
+  employee       Employee @relation(fields: [employee_id], references: [id], onDelete: Cascade)
+  effective_from DateTime @db.Date
+  basic_salary   Decimal  @db.Decimal(12, 2)
+  created_by_id  String?
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  @@unique([employee_id, effective_from])
+  @@index([employee_id, effective_from])
+}
+
+model HrmsPayrollPolicy {
+  id                     String   @id @default("default")
+  work_start_time        String   @default("09:00")
+  late_grace_minutes     Int      @default(10)
+  late_deduction_per_day Decimal  @default(0) @db.Decimal(12, 2)
+  commission_per_sale    Decimal  @default(0) @db.Decimal(12, 2)
+  updated_by_id          String?
+  updatedAt              DateTime @updatedAt @map("updated_at")
+}
+
+model EmployeeAsset {
+  id          String    @id @default(uuid())
+  employee_id String
+  employee    Employee  @relation(fields: [employee_id], references: [id], onDelete: Cascade)
+  asset_name  String
+  serial_no   String?   @unique
+  assigned_at DateTime  @default(now())
+  returned_at DateTime?
+  notes       String?
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+
+  @@index([employee_id, returned_at])
+}
+
+model EmployeeSession {
+  id          String    @id @default(uuid())
+  employee_id String
+  employee    Employee  @relation(fields: [employee_id], references: [id], onDelete: Cascade)
+  token_hash  String    @unique
+  expires_at  DateTime
+  revoked_at  DateTime?
+  ip_address  String?
+  user_agent  String?
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+
+  @@index([employee_id, expires_at])
+  @@index([revoked_at])
+}
+
+model CustomerAccount {
+  id                String            @id @default(uuid())
+  customer_id       String            @unique
+  customer          Customer          @relation(fields: [customer_id], references: [id], onDelete: Cascade)
+  email             String            @unique
+  password_hash     String
+  is_active         Boolean           @default(true)
+  email_verified_at DateTime
+  createdAt         DateTime          @default(now()) @map("created_at")
+  updatedAt         DateTime          @updatedAt @map("updated_at")
+  sessions          CustomerSession[]
+
+  @@index([is_active])
+}
+
+model CustomerSession {
+  id         String          @id @default(uuid())
+  account_id String
+  account    CustomerAccount @relation(fields: [account_id], references: [id], onDelete: Cascade)
+  token_hash String          @unique
+  expires_at DateTime
+  revoked_at DateTime?
+  ip_address String?
+  user_agent String?
+  createdAt  DateTime        @default(now()) @map("created_at")
+  updatedAt  DateTime        @updatedAt @map("updated_at")
+
+  @@index([account_id, expires_at])
+  @@index([revoked_at])
+}
+
+model CustomerInvitation {
+  id            String    @id @default(uuid())
+  customer_id   String
+  customer      Customer  @relation(fields: [customer_id], references: [id], onDelete: Cascade)
+  email         String
+  token_hash    String    @unique
+  expires_at    DateTime
+  used_at       DateTime?
+  created_by_id String
+  created_by    Employee  @relation("CustomerInvitationCreator", fields: [created_by_id], references: [id], onDelete: Restrict)
+  createdAt     DateTime  @default(now()) @map("created_at")
+
+  @@index([customer_id, expires_at])
+}
+
+model EmployeeRole {
+  id             String    @id @default(uuid())
+  employee       Employee  @relation(fields: [employee_id], references: [id])
+  employee_id    String
+  role           Role      @relation(fields: [role_id], references: [id])
+  role_id        String
+  assigned_by_id String?
+  assigned_by    Employee? @relation("EmployeeRoleGrantor", fields: [assigned_by_id], references: [id])
+  reason         String?
+  revoked_at     DateTime?
+  active         Boolean   @default(true)
+  createdAt      DateTime  @default(now()) @map("created_at")
+  updatedAt      DateTime  @updatedAt @map("updated_at")
+
+  @@unique([employee_id, role_id])
+  @@index([role_id])
+}
+
+model EmployeePermission {
+  id            String     @id @default(uuid())
+  employee      Employee   @relation(fields: [employee_id], references: [id])
+  employee_id   String
+  permission    Permission @relation(fields: [permission_id], references: [id])
+  permission_id String
+  granted_by_id String?
+  grantor       Employee?  @relation("EmployeePermissionGrantor", fields: [granted_by_id], references: [id])
+  active        Boolean    @default(true)
+  revoked_at    DateTime?
+  reason        String?
+  createdAt     DateTime   @default(now()) @map("created_at")
+  updatedAt     DateTime   @updatedAt @map("updated_at")
+
+  @@unique([employee_id, permission_id])
+  @@index([permission_id])
+  @@index([granted_by_id])
+}
+
+model EmployeeHistory {
+  id          String    @id @default(uuid())
+  employee    Employee  @relation("EmployeeHistorySubject", fields: [employee_id], references: [id])
+  employee_id String
+  actor_id    String?
+  actor       Employee? @relation("EmployeeHistoryActor", fields: [actor_id], references: [id])
+  event       String
+  details     String?
+  createdAt   DateTime  @default(now()) @map("created_at")
+
+  @@index([employee_id, createdAt])
+  @@index([actor_id])
+}
+
+model EmployeeRoleHistory {
+  id          String    @id @default(uuid())
+  employee_id String
+  employee    Employee  @relation("EmployeeRoleHistorySubject", fields: [employee_id], references: [id])
+  actor_id    String?
+  actor       Employee? @relation("EmployeeRoleHistoryActor", fields: [actor_id], references: [id])
+  old_roles   Json
+  new_roles   Json
+  reason      String?
+  createdAt   DateTime  @default(now()) @map("created_at")
+
+  @@index([employee_id, createdAt])
+  @@index([actor_id])
+}
+
+model PermissionDelegation {
+  id              String      @id @default(uuid())
+  delegated_to_id String
+  recipient       Employee    @relation("PermissionDelegationRecipient", fields: [delegated_to_id], references: [id])
+  delegated_by_id String
+  grantor         Employee    @relation("PermissionDelegationGrantor", fields: [delegated_by_id], references: [id])
+  permission_id   String
+  permission      Permission  @relation(fields: [permission_id], references: [id])
+  department_id   String?
+  department      Department? @relation(fields: [department_id], references: [id])
+  team_id         String?
+  team            Team?       @relation(fields: [team_id], references: [id])
+  reason          String?
+  expires_at      DateTime?
+  revoked_at      DateTime?
+  createdAt       DateTime    @default(now()) @map("created_at")
+  updatedAt       DateTime    @updatedAt @map("updated_at")
+
+  @@index([delegated_to_id, revoked_at])
+  @@index([delegated_by_id])
+  @@index([permission_id])
+}
+
+model EmployeePromotion {
+  id                      String       @id @default(uuid())
+  employee_id             String
+  employee                Employee     @relation("EmployeePromotionSubject", fields: [employee_id], references: [id])
+  previous_designation_id String?
+  previous_designation    Designation? @relation("PromotionPreviousDesignation", fields: [previous_designation_id], references: [id])
+  new_designation_id      String?
+  new_designation         Designation? @relation("PromotionNewDesignation", fields: [new_designation_id], references: [id])
+  previous_level_id       String?
+  previous_level          Level?       @relation("PromotionPreviousLevel", fields: [previous_level_id], references: [id])
+  new_level_id            String?
+  new_level               Level?       @relation("PromotionNewLevel", fields: [new_level_id], references: [id])
+  previous_team_id        String?
+  previous_team           Team?        @relation("PromotionPreviousTeam", fields: [previous_team_id], references: [id])
+  new_team_id             String?
+  new_team                Team?        @relation("PromotionNewTeam", fields: [new_team_id], references: [id])
+  previous_department_id  String?
+  previous_department     Department?  @relation("PromotionPreviousDepartment", fields: [previous_department_id], references: [id])
+  new_department_id       String?
+  new_department          Department?  @relation("PromotionNewDepartment", fields: [new_department_id], references: [id])
+  previous_role_ids       Json
+  new_role_ids            Json
+  effective_at            DateTime
+  reason                  String
+  approved_by_id          String?
+  approved_by             Employee?    @relation("PromotionApprover", fields: [approved_by_id], references: [id])
+  created_by_id           String?
+  created_by              Employee?    @relation("PromotionCreator", fields: [created_by_id], references: [id])
+  createdAt               DateTime     @default(now()) @map("created_at")
+
+  @@index([employee_id, effective_at])
+}
+
+model EmployeeTransfer {
+  id                      String       @id @default(uuid())
+  employee_id             String
+  employee                Employee     @relation("EmployeeTransferSubject", fields: [employee_id], references: [id])
+  previous_department_id  String?
+  previous_department     Department?  @relation("TransferPreviousDepartment", fields: [previous_department_id], references: [id])
+  new_department_id       String?
+  new_department          Department?  @relation("TransferNewDepartment", fields: [new_department_id], references: [id])
+  previous_team_id        String?
+  previous_team           Team?        @relation("TransferPreviousTeam", fields: [previous_team_id], references: [id])
+  new_team_id             String?
+  new_team                Team?        @relation("TransferNewTeam", fields: [new_team_id], references: [id])
+  previous_designation_id String?
+  previous_designation    Designation? @relation("TransferPreviousDesignation", fields: [previous_designation_id], references: [id])
+  new_designation_id      String?
+  new_designation         Designation? @relation("TransferNewDesignation", fields: [new_designation_id], references: [id])
+  effective_at            DateTime
+  reason                  String
+  approved_by_id          String?
+  approved_by             Employee?    @relation("TransferApprover", fields: [approved_by_id], references: [id])
+  created_by_id           String?
+  created_by              Employee?    @relation("TransferCreator", fields: [created_by_id], references: [id])
+  createdAt               DateTime     @default(now()) @map("created_at")
+
+  @@index([employee_id, effective_at])
+}
+
+model Customer {
+  id                  String                  @id @default(uuid())
+  business_id         String                  @unique
+  type                CustomerType
+  name                String
+  company_name        String?
+  tin_number          String?
+  bin_number          String?
+  mobile              String?
+  email               String?
+  status              CustomerStatus          @default(ACTIVE)
+  parent_client_id    String?
+  package_name        String?
+  billing_status      String?
+  createdAt           DateTime                @default(now()) @map("created_at")
+  updatedAt           DateTime                @updatedAt @map("updated_at")
+  deletedAt           DateTime?               @map("deleted_at")
+  contacts            CustomerContact[]
+  addresses           CustomerAddress[]
+  services            CustomerService[]
+  ip_addresses        IpAddress[]             @relation("CustomerIpAddresses")
+  prefix_blocks       IpPrefixBlock[]
+  packages            CustomerPackage[]
+  status_history      CustomerStatusHistory[]
+  tickets             Ticket[]
+  invoices            Invoice[]
+  subscriptions       Subscription[]
+  leads               Lead[]
+  communication_logs  CommunicationLog[]
+  confirmations       CustomerConfirmation[]  @relation("TicketConfirmationCustomer")
+  payments            Payment[]
+  payment_intents     PaymentIntent[]
+  field_jobs          FieldJob[]
+  radius_users        RadiusUser[]
+  radius_entitlements RadiusEntitlement[]
+  account             CustomerAccount?
+  invitations         CustomerInvitation[]
+  onus                OnuDevice[]             @relation("CustomerOnus")
+  reseller_account    ResellerAccount?
+  reseller_id         String?
+  reseller            Reseller?               @relation("ResellerSubClients", fields: [reseller_id], references: [id], onDelete: SetNull)
+  reseller_profile    Reseller?               @relation("ResellerProfileCustomer")
+  parent_client       Customer?               @relation("ClientHierarchy", fields: [parent_client_id], references: [id], onDelete: SetNull)
+  child_clients       Customer[]              @relation("ClientHierarchy")
+
+  @@index([type, status])
+  @@index([parent_client_id])
+  @@index([reseller_id, status])
+  @@index([createdAt])
+}
+
+model CustomerContact {
+  id          String    @id @default(uuid())
+  customer    Customer  @relation(fields: [customer_id], references: [id])
+  customer_id String
+  name        String
+  role        String?
+  mobile      String?
+  email       String?
+  is_primary  Boolean   @default(false)
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+  deletedAt   DateTime? @map("deleted_at")
+
+  @@unique([customer_id, email])
+  @@index([customer_id])
+  @@index([email])
+}
+
+model ResellerAccount {
+  id                  String              @id @default(uuid())
+  business_id         String              @unique
+  customer_id         String              @unique
+  customer            Customer            @relation(fields: [customer_id], references: [id], onDelete: Cascade)
+  allocated_bandwidth String?
+  wallet_balance      Decimal             @default(0) @db.Decimal(14, 2)
+  active              Boolean             @default(true)
+  transactions        WalletTransaction[]
+  createdAt           DateTime            @default(now()) @map("created_at")
+  updatedAt           DateTime            @updatedAt @map("updated_at")
+
+  @@index([active])
+}
+
+model WalletTransaction {
+  id              String                @id @default(uuid())
+  business_id     String                @unique
+  reseller_id     String
+  reseller        ResellerAccount       @relation(fields: [reseller_id], references: [id], onDelete: Cascade)
+  type            WalletTransactionType
+  amount          Decimal               @db.Decimal(14, 2)
+  balance_after   Decimal               @db.Decimal(14, 2)
+  reference       String?
+  idempotency_key String?               @unique
+  remarks         String?
+  performed_by_id String?
+  performed_by    Employee?             @relation(fields: [performed_by_id], references: [id], onDelete: SetNull)
+  createdAt       DateTime              @default(now()) @map("created_at")
+
+  @@index([reseller_id, createdAt])
+}
+
+model Reseller {
+  id                  String                      @id @default(uuid())
+  business_id         String                      @unique
+  name                String
+  code                String                      @unique
+  tier                ResellerTier
+  parent_reseller_id  String?
+  parent_reseller     Reseller?                   @relation("ResellerHierarchy", fields: [parent_reseller_id], references: [id], onDelete: SetNull)
+  child_resellers     Reseller[]                  @relation("ResellerHierarchy")
+  customer_id         String?                     @unique
+  customer            Customer?                   @relation("ResellerProfileCustomer", fields: [customer_id], references: [id], onDelete: SetNull)
+  assigned_pop_id     String?
+  assigned_pop        Pop?                        @relation(fields: [assigned_pop_id], references: [id], onDelete: SetNull)
+  contact_phone       String?
+  email               String?
+  commission_rate     Decimal                     @default(0) @db.Decimal(7, 4)
+  credit_limit        Decimal                     @default(0) @db.Decimal(14, 2)
+  status              ResellerStatus              @default(ACTIVE)
+  wallet              ResellerWallet?
+  package_rates       ResellerPackageRate[]
+  sub_clients         Customer[]                  @relation("ResellerSubClients")
+  customer_services   CustomerService[]
+  wallet_transactions ResellerWalletTransaction[]
+  created_at          DateTime                    @default(now())
+  updated_at          DateTime                    @updatedAt
+
+  @@index([parent_reseller_id, status])
+  @@index([assigned_pop_id, status])
+}
+
+model ResellerPackageRate {
+  id              String         @id @default(uuid())
+  reseller_id     String
+  reseller        Reseller       @relation(fields: [reseller_id], references: [id], onDelete: Cascade)
+  package_id      String
+  package         WebsitePackage @relation(fields: [package_id], references: [id], onDelete: Cascade)
+  wholesale_price Decimal        @db.Decimal(14, 2)
+  retail_price    Decimal        @db.Decimal(14, 2)
+  created_at      DateTime       @default(now())
+  updated_at      DateTime       @updatedAt
+
+  @@unique([reseller_id, package_id])
+  @@index([package_id])
+}
+
+model ResellerWallet {
+  id                String                      @id @default(uuid())
+  reseller_id       String                      @unique
+  reseller          Reseller                    @relation(fields: [reseller_id], references: [id], onDelete: Cascade)
+  currency          String                      @default("BDT")
+  available_balance Decimal                     @default(0) @db.Decimal(14, 2)
+  locked_balance    Decimal                     @default(0) @db.Decimal(14, 2)
+  version           Int                         @default(1)
+  updated_at        DateTime                    @updatedAt
+  transactions      ResellerWalletTransaction[]
+}
+
+model ResellerWalletTransaction {
+  id               String                      @id @default(uuid())
+  wallet_id        String
+  wallet           ResellerWallet              @relation(fields: [wallet_id], references: [id], onDelete: Cascade)
+  reseller_id      String
+  reseller         Reseller                    @relation(fields: [reseller_id], references: [id], onDelete: Cascade)
+  idempotency_key  String                      @unique
+  transaction_type ResellerWalletEntryType
+  amount           Decimal                     @db.Decimal(14, 2)
+  balance_before   Decimal                     @db.Decimal(14, 2)
+  balance_after    Decimal                     @db.Decimal(14, 2)
+  reference_type   ResellerWalletReferenceType
+  reference_id     String?
+  notes            String?
+  created_by_id    String?
+  created_by       Employee?                   @relation("ResellerWalletTransactionCreator", fields: [created_by_id], references: [id], onDelete: SetNull)
+  created_at       DateTime                    @default(now())
+
+  @@index([wallet_id, created_at])
+  @@index([reseller_id, created_at])
+  @@index([reference_type, reference_id])
+}
+
+model CustomerAddress {
+  id             String    @id @default(uuid())
+  customer       Customer  @relation(fields: [customer_id], references: [id])
+  customer_id    String
+  label          String?
+  address_line_1 String
+  address_line_2 String?
+  city           String?
+  area           String?
+  district       String?
+  division       String?
+  postal_code    String?
+  is_primary     Boolean   @default(false)
+  createdAt      DateTime  @default(now()) @map("created_at")
+  updatedAt      DateTime  @updatedAt @map("updated_at")
+  deletedAt      DateTime? @map("deleted_at")
+
+  @@index([customer_id])
+  @@index([city, area])
+}
+
+model IpPool {
+  id                  String                @id @default(uuid())
+  business_id         String                @unique
+  name                String                @unique
+  family              IpFamily
+  cidr                String
+  allocation_strategy IpAllocationStrategy  @default(FIRST_AVAILABLE)
+  status              String                @default("ACTIVE")
+  description         String?
+  createdAt           DateTime              @default(now()) @map("created_at")
+  updatedAt           DateTime              @updatedAt @map("updated_at")
+  addresses           IpAddress[]
+  history             IpAssignmentHistory[]
+
+  @@index([family, status])
+}
+
+model IpPrefixBlock {
+  id                  String               @id @default(uuid())
+  business_id         String               @unique
+  parent_prefix_id    String?
+  parent_prefix       IpPrefixBlock?       @relation("IpPrefixTree", fields: [parent_prefix_id], references: [id], onDelete: Restrict)
+  child_prefixes      IpPrefixBlock[]      @relation("IpPrefixTree")
+  pop_id              String?
+  pop                 Pop?                 @relation(fields: [pop_id], references: [id], onDelete: SetNull)
+  customer_id         String?
+  customer            Customer?            @relation(fields: [customer_id], references: [id], onDelete: SetNull)
+  customer_service_id String?
+  customer_service    CustomerService?     @relation(fields: [customer_service_id], references: [id], onDelete: SetNull)
+  family              IpAddressFamily
+  cidr                String               @unique
+  prefix_length       Int
+  network_start_hex   String               @db.Char(32)
+  network_end_hex     String               @db.Char(32)
+  role                PrefixAllocationRole
+  status              IpPrefixStatus       @default(AVAILABLE)
+  notes               String?
+  quarantine_until    DateTime?
+  released_at         DateTime?
+  radius_entitlements RadiusEntitlement[]
+  createdAt           DateTime             @default(now()) @map("created_at")
+  updatedAt           DateTime             @updatedAt @map("updated_at")
+
+  @@index([family, network_start_hex, network_end_hex])
+  @@index([parent_prefix_id, status])
+  @@index([customer_service_id])
+  @@index([role, status])
+  @@index([quarantine_until])
+}
+
+model IpAddress {
+  id                  String                @id @default(uuid())
+  pool                IpPool                @relation(fields: [pool_id], references: [id], onDelete: Cascade)
+  pool_id             String
+  address             String
+  family              IpFamily
+  status              IpAddressStatus       @default(AVAILABLE)
+  reserved_until      DateTime?
+  customer_id         String?
+  customer            Customer?             @relation("CustomerIpAddresses", fields: [customer_id], references: [id], onDelete: SetNull)
+  customer_service_id String?
+  customer_service    CustomerService?      @relation("CustomerServiceIpAddresses", fields: [customer_service_id], references: [id], onDelete: SetNull)
+  createdAt           DateTime              @default(now()) @map("created_at")
+  updatedAt           DateTime              @updatedAt @map("updated_at")
+  history             IpAssignmentHistory[]
+
+  @@unique([pool_id, address])
+  @@index([pool_id, status])
+  @@index([customer_id, status])
+  @@index([customer_service_id, status])
+}
+
+model IpAssignmentHistory {
+  id                  String             @id @default(uuid())
+  pool                IpPool             @relation(fields: [pool_id], references: [id], onDelete: Cascade)
+  pool_id             String
+  ip_address          IpAddress          @relation(fields: [ip_address_id], references: [id], onDelete: Cascade)
+  ip_address_id       String
+  customer_id         String?
+  customer_service_id String?
+  action              IpAssignmentAction
+  from_status         IpAddressStatus?
+  to_status           IpAddressStatus?
+  reason              String?
+  performed_by_id     String?
+  createdAt           DateTime           @default(now()) @map("created_at")
+
+  @@index([ip_address_id, createdAt])
+  @@index([pool_id, createdAt])
+}
+
+model OltDevice {
+  id                   String                    @id @default(uuid())
+  business_id          String                    @unique
+  name                 String
+  pop_id               String?
+  pop                  Pop?                      @relation(fields: [pop_id], references: [id], onDelete: SetNull)
+  ip_address           String?
+  management_ip        String?
+  ssh_port             Int?                      @default(22)
+  snmp_community       String?
+  credential_ref       String?
+  driver_mode          String?                   @default("dry-run")
+  snmp_profile         String?
+  model                String?
+  vendor               String?                   @default("GENERIC")
+  status               OltStatus                 @default(ACTIVE)
+  description          String?
+  createdAt            DateTime                  @default(now()) @map("created_at")
+  updatedAt            DateTime                  @updatedAt @map("updated_at")
+  pon_ports            PonPort[]
+  onus                 OnuDevice[]
+  optical_readings     OpticalTelemetryReading[]
+  network_alert_events NetworkAlertEvent[]
+
+  @@index([pop_id, status])
+}
+
+model PonPort {
+  id            String          @id @default(uuid())
+  olt_id        String
+  olt           OltDevice       @relation(fields: [olt_id], references: [id], onDelete: Cascade)
+  name          String
+  port_index    Int
+  snmp_if_index Int?
+  capacity      Int             @default(64)
+  status        PonPortStatus   @default(ACTIVE)
+  description   String?
+  createdAt     DateTime        @default(now()) @map("created_at")
+  updatedAt     DateTime        @updatedAt @map("updated_at")
+  splitters     FiberSplitter[]
+  onus          OnuDevice[]
+
+  @@unique([olt_id, port_index])
+  @@index([olt_id, status])
+}
+
+model FiberSplitter {
+  id          String      @id @default(uuid())
+  business_id String      @unique
+  name        String
+  pop_id      String?
+  pop         Pop?        @relation(fields: [pop_id], references: [id], onDelete: SetNull)
+  pon_port_id String?
+  pon_port    PonPort?    @relation(fields: [pon_port_id], references: [id], onDelete: SetNull)
+  ratio       String      @default("1:8")
+  capacity    Int         @default(8)
+  location    String?
+  status      String      @default("ACTIVE")
+  createdAt   DateTime    @default(now()) @map("created_at")
+  updatedAt   DateTime    @updatedAt @map("updated_at")
+  onus        OnuDevice[]
+
+  @@index([pon_port_id])
+  @@index([pop_id])
+}
+
+model OnuDevice {
+  id                   String                    @id @default(uuid())
+  business_id          String                    @unique
+  serial_number        String                    @unique
+  mac_address          String?
+  model                String?
+  vendor               String?
+  status               OnuStatus                 @default(IN_STOCK)
+  olt_id               String?
+  olt                  OltDevice?                @relation(fields: [olt_id], references: [id], onDelete: SetNull)
+  pon_port_id          String?
+  pon_port             PonPort?                  @relation(fields: [pon_port_id], references: [id], onDelete: SetNull)
+  splitter_id          String?
+  splitter             FiberSplitter?            @relation(fields: [splitter_id], references: [id], onDelete: SetNull)
+  splitter_port        Int?
+  pon_board            Int?                      @default(1)
+  onu_index            Int?
+  snmp_if_index        Int?
+  line_profile         String?
+  service_profile      String?
+  vlan_id              Int?
+  provisioning_state   OnuProvisioningState      @default(UNREGISTERED)
+  last_rx_dbm          Float?
+  last_tx_dbm          Float?
+  optical_status       OpticalSignalStatus       @default(HEALTHY)
+  last_polled_at       DateTime?
+  customer_id          String?
+  customer             Customer?                 @relation("CustomerOnus", fields: [customer_id], references: [id], onDelete: SetNull)
+  customer_service_id  String?
+  customer_service     CustomerService?          @relation("CustomerServiceOnus", fields: [customer_service_id], references: [id], onDelete: SetNull)
+  inventory_item_id    String?
+  inventory_item       InventoryItem?            @relation(fields: [inventory_item_id], references: [id], onDelete: SetNull)
+  installed_at         DateTime?
+  notes                String?
+  createdAt            DateTime                  @default(now()) @map("created_at")
+  updatedAt            DateTime                  @updatedAt @map("updated_at")
+  assignment_history   OnuAssignmentHistory[]
+  optical_readings     OpticalTelemetryReading[]
+  network_alert_events NetworkAlertEvent[]
+
+  @@index([serial_number])
+  @@index([customer_id, status])
+  @@index([customer_service_id, status])
+  @@index([olt_id, pon_port_id, status])
+  @@index([provisioning_state])
+}
+
+model OnuAssignmentHistory {
+  id                  String              @id @default(uuid())
+  onu_id              String
+  onu                 OnuDevice           @relation(fields: [onu_id], references: [id], onDelete: Cascade)
+  customer_id         String?
+  customer_service_id String?
+  olt_id              String?
+  pon_port_id         String?
+  action              OnuAssignmentAction
+  from_status         OnuStatus?
+  to_status           OnuStatus?
+  reason              String?
+  replaced_onu_id     String?
+  performed_by_id     String?
+  createdAt           DateTime            @default(now()) @map("created_at")
+
+  @@index([onu_id, createdAt])
+  @@index([customer_id, createdAt])
+}
+
+model OpticalTelemetryReading {
+  id                  String              @id @default(uuid())
+  olt_id              String
+  olt                 OltDevice           @relation(fields: [olt_id], references: [id], onDelete: Cascade)
+  onu_id              String
+  onu                 OnuDevice           @relation(fields: [onu_id], references: [id], onDelete: Cascade)
+  customer_service_id String?
+  customer_service    CustomerService?    @relation(fields: [customer_service_id], references: [id], onDelete: SetNull)
+  rx_power_dbm        Float?
+  tx_power_dbm        Float?
+  olt_rx_power_dbm    Float?
+  temperature_c       Float?
+  voltage_v           Float?
+  signal_status       OpticalSignalStatus
+  dying_gasp          Boolean             @default(false)
+  polled_at           DateTime            @default(now())
+
+  @@index([onu_id, polled_at])
+  @@index([signal_status, polled_at])
+  @@index([olt_id, polled_at])
+}
+
+model NetworkAlertEvent {
+  id                String                   @id @default(uuid())
+  source            NetworkAlertSource
+  external_event_id String
+  source_instance   String                   @default("default")
+  trigger_key       String
+  host_identifier   String
+  pop_id            String?
+  pop               Pop?                     @relation(fields: [pop_id], references: [id], onDelete: SetNull)
+  olt_id            String?
+  olt               OltDevice?               @relation(fields: [olt_id], references: [id], onDelete: SetNull)
+  onu_id            String?
+  onu               OnuDevice?               @relation(fields: [onu_id], references: [id], onDelete: SetNull)
+  severity          NetworkAlertSeverity
+  problem_state     NetworkAlertProblemState
+  raw_payload       Json
+  event_at          DateTime?
+  incident_id       String?
+  incident          Incident?                @relation(fields: [incident_id], references: [id], onDelete: SetNull)
+  ticket_id         String?
+  ticket            Ticket?                  @relation(fields: [ticket_id], references: [id], onDelete: SetNull)
+  processed_at      DateTime                 @default(now())
+
+  @@unique([source, source_instance, external_event_id])
+  @@index([source, problem_state, processed_at])
+  @@index([pop_id, problem_state])
+  @@index([olt_id, problem_state])
+  @@index([onu_id, problem_state])
+  @@index([trigger_key, host_identifier, problem_state])
+  @@index([incident_id])
+  @@index([ticket_id])
+}
+
+model CustomerService {
+  id                    String                    @id @default(uuid())
+  customer              Customer                  @relation(fields: [customer_id], references: [id])
+  customer_id           String
+  reseller_id           String?
+  reseller              Reseller?                 @relation(fields: [reseller_id], references: [id], onDelete: SetNull)
+  subscription          Subscription?             @relation(fields: [subscription_id], references: [id], onDelete: SetNull)
+  subscription_id       String?
+  billing_policy        BillingPolicy?            @relation(fields: [billing_policy_id], references: [id], onDelete: SetNull)
+  billing_policy_id     String?
+  service_type          String
+  package_name          String?
+  status                ServiceLifecycleStatus    @default(PENDING_ACTIVATION)
+  start_date            DateTime?
+  end_date              DateTime?
+  original_expiry_at    DateTime?
+  effective_cutoff_at   DateTime?
+  grace_granted_at      DateTime?
+  suspended_at          DateTime?
+  last_billed_cycle_key String?
+  deletedAt             DateTime?                 @map("deleted_at")
+  createdAt             DateTime                  @default(now()) @map("created_at")
+  updatedAt             DateTime                  @updatedAt @map("updated_at")
+  ip_addresses          IpAddress[]               @relation("CustomerServiceIpAddresses")
+  prefix_blocks         IpPrefixBlock[]
+  radius_entitlements   RadiusEntitlement[]
+  onus                  OnuDevice[]               @relation("CustomerServiceOnus")
+  connection_request    ConnectionRequest?
+  billing_events        BillingLifecycleEvent[]
+  payment_intents       PaymentIntent[]
+  optical_readings      OpticalTelemetryReading[]
+
+  @@index([customer_id, status])
+  @@index([reseller_id, status])
+  @@index([subscription_id])
+  @@index([status, effective_cutoff_at])
+  @@index([status, original_expiry_at])
+}
+
+model BillingPolicy {
+  id                   String            @id @default(uuid())
+  business_id          String            @unique
+  name                 String
+  grace_period_days    Int               @default(3)
+  auto_suspend_enabled Boolean           @default(true)
+  reminder_days_before Int[]             @default([])
+  createdAt            DateTime          @default(now()) @map("created_at")
+  updatedAt            DateTime          @updatedAt @map("updated_at")
+  services             CustomerService[]
+}
+
+model BillingLifecycleEvent {
+  id              String           @id @default(uuid())
+  service_id      String
+  service         CustomerService  @relation(fields: [service_id], references: [id], onDelete: Cascade)
+  event_type      BillingEventType
+  idempotency_key String           @unique
+  occurred_at     DateTime         @default(now())
+  metadata        Json?
+
+  @@index([service_id, occurred_at])
+  @@index([event_type, occurred_at])
+}
+
+model CustomerPackage {
+  id                 String          @id @default(uuid())
+  customer           Customer        @relation(fields: [customer_id], references: [id])
+  customer_id        String
+  website_package_id String?
+  website_package    WebsitePackage? @relation(fields: [website_package_id], references: [id])
+  package_name       String
+  speed              String?
+  billing_cycle      String?
+  active             Boolean         @default(true)
+  deletedAt          DateTime?       @map("deleted_at")
+  createdAt          DateTime        @default(now()) @map("created_at")
+  updatedAt          DateTime        @updatedAt @map("updated_at")
+
+  @@index([customer_id, active])
+}
+
+model CustomerStatusHistory {
+  id          String         @id @default(uuid())
+  customer    Customer       @relation(fields: [customer_id], references: [id])
+  customer_id String
+  status      CustomerStatus
+  reason      String?
+  createdAt   DateTime       @default(now()) @map("created_at")
+}
+
+model Lead {
+  id                   String              @id @default(uuid())
+  business_id          String              @unique
+  customer_id          String?
+  customer             Customer?           @relation(fields: [customer_id], references: [id])
+  name                 String
+  mobile               String?
+  email                String?
+  source               String?
+  type                 CustomerType?
+  area                 String?
+  assigned_employee_id String?
+  assigned_employee    Employee?           @relation(fields: [assigned_employee_id], references: [id])
+  status               LeadStatus          @default(NEW)
+  notes                String?
+  follow_up_at         DateTime?
+  createdAt            DateTime            @default(now()) @map("created_at")
+  updatedAt            DateTime            @updatedAt @map("updated_at")
+  deletedAt            DateTime?           @map("deleted_at")
+  assignments          LeadAssignment[]
+  history              LeadStatusHistory[]
+  follow_ups           LeadFollowUp[]
+  communications       CommunicationLog[]
+  tickets              Ticket[]
+  connection_request   ConnectionRequest?
+
+  @@index([status, createdAt])
+  @@index([assigned_employee_id])
+  @@index([customer_id])
+}
+
+model LeadAssignment {
+  id          String    @id @default(uuid())
+  lead        Lead      @relation(fields: [lead_id], references: [id])
+  lead_id     String
+  employee_id String?
+  employee    Employee? @relation("LeadAssignmentEmployee", fields: [employee_id], references: [id])
+  owner       String?
+  assigned_at DateTime  @default(now())
+  status      String?
+
+  @@index([lead_id, assigned_at])
+  @@index([employee_id])
+}
+
+model LeadStatusHistory {
+  id        String     @id @default(uuid())
+  lead      Lead       @relation(fields: [lead_id], references: [id])
+  lead_id   String
+  status    LeadStatus
+  note      String?
+  createdAt DateTime   @default(now()) @map("created_at")
+
+  @@index([lead_id, createdAt])
+}
+
+model LeadFollowUp {
+  id        String    @id @default(uuid())
+  lead      Lead      @relation(fields: [lead_id], references: [id])
+  lead_id   String
+  due_at    DateTime?
+  note      String?
+  status    String?
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  @@index([lead_id, due_at])
+}
+
+model CommunicationLog {
+  id            String                 @id @default(uuid())
+  lead          Lead?                  @relation(fields: [lead_id], references: [id])
+  lead_id       String?
+  ticket        Ticket?                @relation(fields: [ticket_id], references: [id])
+  ticket_id     String?
+  customer      Customer?              @relation(fields: [customer_id], references: [id])
+  customer_id   String?
+  employee      Employee?              @relation(fields: [employee_id], references: [id])
+  direction     String?
+  type          String?
+  result        String?
+  note          String?
+  employee_id   String?
+  createdAt     DateTime               @default(now()) @map("created_at")
+  confirmations CustomerConfirmation[]
+
+  @@index([customer_id, createdAt])
+  @@index([lead_id, createdAt])
+  @@index([ticket_id, createdAt])
+  @@index([employee_id])
+}
+
+model Campaign {
+  id                 String          @id @default(uuid())
+  business_id        String          @unique
+  name               String
+  target             String?
+  package_name       String?
+  website_package_id String?
+  website_package    WebsitePackage? @relation(fields: [website_package_id], references: [id])
+  discount           Decimal?
+  start_date         DateTime?
+  end_date           DateTime?
+  status             CampaignStatus  @default(DRAFT)
+  active             Boolean         @default(false)
+  createdAt          DateTime        @default(now()) @map("created_at")
+  updatedAt          DateTime        @updatedAt @map("updated_at")
+  deletedAt          DateTime?       @map("deleted_at")
+
+  @@index([status, active, start_date, end_date])
+  @@index([website_package_id])
+}
+
+model Offer {
+  id                 String          @id @default(uuid())
+  business_id        String          @unique
+  name               String
+  target             String?
+  package_name       String?
+  website_package_id String?
+  website_package    WebsitePackage? @relation(fields: [website_package_id], references: [id])
+  discount           Decimal?
+  start_date         DateTime?
+  end_date           DateTime?
+  status             CampaignStatus  @default(DRAFT)
+  active             Boolean         @default(false)
+  createdAt          DateTime        @default(now()) @map("created_at")
+  updatedAt          DateTime        @updatedAt @map("updated_at")
+
+  @@index([status, active, start_date, end_date])
+  @@index([website_package_id])
+}
+
+model Ticket {
+  id                     String                     @id @default(uuid())
+  business_id            String                     @unique
+  customer_id            String?
+  customer               Customer?                  @relation(fields: [customer_id], references: [id])
+  master_ticket_id       String?
+  master_ticket          Ticket?                    @relation("TicketHierarchy", fields: [master_ticket_id], references: [id], onDelete: SetNull)
+  child_tickets          Ticket[]                   @relation("TicketHierarchy")
+  lead_id                String?
+  lead                   Lead?                      @relation(fields: [lead_id], references: [id])
+  team_id                String?
+  assigned_employee      Employee?                  @relation("TicketAssignee", fields: [assigned_employee_id], references: [id])
+  team_record            Team?                      @relation(fields: [team_id], references: [id])
+  customer_name          String?
+  type                   CustomerType?
+  category               String?
+  issue_type             String?
+  issue                  String?
+  priority               String?
+  assigned_stage         SupportStage?
+  assigned_employee_id   String?
+  status                 TicketStatus               @default(NEW)
+  sla                    String?
+  sla_policy_id          String?
+  sla_policy             SlaPolicy?                 @relation(fields: [sla_policy_id], references: [id], onDelete: SetNull)
+  response_due_at        DateTime?
+  resolution_due_at      DateTime?
+  first_response_at      DateTime?
+  response_breached_at   DateTime?
+  resolution_breached_at DateTime?
+  sla_escalated_at       DateTime?
+  sla_escalation_step_id String?
+  sla_escalation_step    SlaEscalationStep?         @relation("TicketCurrentSlaStep", fields: [sla_escalation_step_id], references: [id], onDelete: SetNull)
+  area                   String?
+  diagnosis              String?
+  remarks                String?
+  createdAt              DateTime                   @default(now()) @map("created_at")
+  updatedAt              DateTime                   @updatedAt @map("updated_at")
+  deletedAt              DateTime?                  @map("deleted_at")
+  assignments            TicketAssignment[]
+  status_history         TicketStatusHistory[]
+  escalations            TicketEscalation[]
+  messages               TicketMessage[]
+  remarks_entries        TicketRemark[]
+  communication_logs     CommunicationLog[]
+  confirmations          CustomerConfirmation[]
+  field_jobs             FieldJob[]
+  material_requests      MaterialRequest[]          @relation("TicketMaterialRequests")
+  field_expenses         FieldExpenseRequisition[]
+  technician_materials   TechnicianMaterialLedger[]
+  incidents              Incident[]
+  network_alert_events   NetworkAlertEvent[]
+
+  @@index([customer_id, status])
+  @@index([master_ticket_id])
+  @@index([status, priority])
+  @@index([assigned_employee_id])
+  @@index([team_id])
+  @@index([createdAt])
+  @@index([status, response_due_at, response_breached_at])
+  @@index([status, resolution_due_at, resolution_breached_at])
+}
+
+model TicketAssignment {
+  id                      String      @id @default(uuid())
+  ticket                  Ticket      @relation(fields: [ticket_id], references: [id])
+  ticket_id               String
+  employee_id             String?
+  employee                Employee?   @relation(fields: [employee_id], references: [id])
+  assigned_by_employee_id String?
+  assigned_by             Employee?   @relation("TicketAssignmentAssignedBy", fields: [assigned_by_employee_id], references: [id])
+  team_id                 String?
+  team_record             Team?       @relation(fields: [team_id], references: [id])
+  department_id           String?
+  department              Department? @relation(fields: [department_id], references: [id])
+  pop_id                  String?
+  pop                     Pop?        @relation(fields: [pop_id], references: [id])
+  assigned_at             DateTime    @default(now())
+  unassigned_at           DateTime?
+  reason                  String?
+  status                  String?
+
+  @@index([ticket_id, assigned_at])
+  @@index([employee_id])
+  @@index([team_id])
+}
+
+model TicketStatusHistory {
+  id                     String        @id @default(uuid())
+  ticket                 Ticket        @relation(fields: [ticket_id], references: [id])
+  ticket_id              String
+  status                 TicketStatus
+  old_status             TicketStatus?
+  changed_by_employee_id String?
+  changed_by             Employee?     @relation("TicketStatusChangedBy", fields: [changed_by_employee_id], references: [id])
+  note                   String?
+  createdAt              DateTime      @default(now()) @map("created_at")
+
+  @@index([ticket_id, createdAt])
+}
+
+model TicketEscalation {
+  id                      String             @id @default(uuid())
+  ticket                  Ticket             @relation(fields: [ticket_id], references: [id])
+  ticket_id               String
+  level                   SupportStage
+  from_team_id            String?
+  from_team               Team?              @relation("TicketEscalationFromTeam", fields: [from_team_id], references: [id])
+  to_team_id              String?
+  to_team                 Team?              @relation("TicketEscalationToTeam", fields: [to_team_id], references: [id])
+  from_employee_id        String?
+  from_employee           Employee?          @relation("TicketEscalationFromEmployee", fields: [from_employee_id], references: [id])
+  assigned_to_employee_id String?
+  assigned_to             Employee?          @relation(fields: [assigned_to_employee_id], references: [id])
+  reason                  String?
+  resolved_at             DateTime?
+  sla_escalation_step_id  String?
+  sla_escalation_step     SlaEscalationStep? @relation(fields: [sla_escalation_step_id], references: [id], onDelete: SetNull)
+  createdAt               DateTime           @default(now()) @map("created_at")
+  updatedAt               DateTime           @updatedAt @map("updated_at")
+
+  @@unique([ticket_id, sla_escalation_step_id])
+  @@index([ticket_id, createdAt])
+  @@index([assigned_to_employee_id])
+}
+
+model TicketMessage {
+  id                  String    @id @default(uuid())
+  ticket              Ticket    @relation(fields: [ticket_id], references: [id])
+  ticket_id           String
+  sender_id           String?
+  sender              Employee? @relation("TicketMessageSender", fields: [sender_id], references: [id])
+  body                String
+  is_customer_visible Boolean   @default(false)
+  createdAt           DateTime  @default(now()) @map("created_at")
+
+  @@index([ticket_id, createdAt])
+}
+
+model TicketRemark {
+  id            String    @id @default(uuid())
+  ticket        Ticket    @relation(fields: [ticket_id], references: [id])
+  ticket_id     String
+  body          String
+  created_by_id String?
+  created_by    Employee? @relation("TicketRemarkAuthor", fields: [created_by_id], references: [id])
+  createdAt     DateTime  @default(now()) @map("created_at")
+
+  @@index([ticket_id, createdAt])
+}
+
+model CustomerConfirmation {
+  id                       String            @id @default(uuid())
+  ticket                   Ticket            @relation(fields: [ticket_id], references: [id])
+  ticket_id                String
+  customer_id              String?
+  customer                 Customer?         @relation("TicketConfirmationCustomer", fields: [customer_id], references: [id])
+  contacted_by_employee_id String?
+  contacted_by             Employee?         @relation("TicketConfirmationContactedBy", fields: [contacted_by_employee_id], references: [id])
+  communication_log_id     String?
+  communication_log        CommunicationLog? @relation(fields: [communication_log_id], references: [id])
+  outcome                  String?
+  confirmed                Boolean           @default(false)
+  note                     String?
+  confirmed_at             DateTime?
+  createdAt                DateTime          @default(now()) @map("created_at")
+
+  @@index([ticket_id, confirmed])
+  @@index([customer_id])
+}
+
+model SlaPolicy {
+  id                 String              @id @default(uuid())
+  name               String
+  priority           String
+  response_time      String
+  resolution_time    String
+  escalation_team_id String?
+  escalation_team    Team?               @relation("SlaPolicyEscalationTeam", fields: [escalation_team_id], references: [id], onDelete: SetNull)
+  escalation_steps   SlaEscalationStep[]
+  active             Boolean             @default(true)
+  createdAt          DateTime            @default(now()) @map("created_at")
+  updatedAt          DateTime            @updatedAt @map("updated_at")
+  incidents          Incident[]
+  tickets            Ticket[]
+
+  @@index([priority, active])
+  @@index([escalation_team_id])
+}
+
+model SlaEscalationStep {
+  id              String             @id @default(uuid())
+  policy_id       String
+  policy          SlaPolicy          @relation(fields: [policy_id], references: [id], onDelete: Cascade)
+  position        Int
+  after_minutes   Int
+  support_stage   SupportStage?
+  team_id         String
+  team            Team               @relation("SlaEscalationStepTeam", fields: [team_id], references: [id], onDelete: Restrict)
+  escalations     TicketEscalation[]
+  current_tickets Ticket[]           @relation("TicketCurrentSlaStep")
+  createdAt       DateTime           @default(now()) @map("created_at")
+  updatedAt       DateTime           @updatedAt @map("updated_at")
+
+  @@unique([policy_id, position])
+  @@index([team_id])
+}
+
+model Pop {
+  id                   String              @id @default(uuid())
+  business_id          String              @unique
+  name                 String
+  area                 String?
+  status               String?             @default("OPERATIONAL")
+  engineer_id          String?
+  engineer             Employee?           @relation("PopEngineer", fields: [engineer_id], references: [id])
+  capacity             Int?
+  active_jobs          Int?                @default(0)
+  createdAt            DateTime            @default(now()) @map("created_at")
+  updatedAt            DateTime            @updatedAt @map("updated_at")
+  field_jobs           FieldJob[]
+  ticket_assignments   TicketAssignment[]
+  zabbix_host_mappings ZabbixHostMapping[]
+  monitoring_events    MonitoringEvent[]
+  olts                 OltDevice[]
+  splitters            FiberSplitter[]
+  incidents            Incident[]
+  connection_requests  ConnectionRequest[]
+  resellers            Reseller[]
+  prefix_blocks        IpPrefixBlock[]
+  network_alert_events NetworkAlertEvent[]
+  fiber_routes_source      FiberRoute[] @relation("FiberRouteSourcePop")
+  fiber_routes_destination FiberRoute[] @relation("FiberRouteDestinationPop")
+
+  @@index([area, status])
+  @@index([engineer_id])
+}
+
+model ZabbixHostMapping {
+  id                String            @id @default(uuid())
+  pop_id            String?
+  pop               Pop?              @relation(fields: [pop_id], references: [id])
+  zabbix_host_id    String            @unique
+  zabbix_host_name  String
+  device_type       String?
+  status            String?           @default("MONITORED")
+  last_synced_at    DateTime?
+  createdAt         DateTime          @default(now()) @map("created_at")
+  updatedAt         DateTime          @updatedAt @map("updated_at")
+  monitoring_events MonitoringEvent[]
+
+  @@index([pop_id, status])
+}
+
+model MonitoringEvent {
+  id                String             @id @default(uuid())
+  zabbix_event_id   String?            @unique
+  zabbix_problem_id String?
+  host_mapping_id   String?
+  host_mapping      ZabbixHostMapping? @relation(fields: [host_mapping_id], references: [id])
+  pop_id            String?
+  pop               Pop?               @relation(fields: [pop_id], references: [id])
+  severity          String
+  status            String             @default("ACTIVE")
+  problem_name      String
+  acknowledged      Boolean            @default(false)
+  started_at        DateTime?
+  resolved_at       DateTime?
+  last_seen_at      DateTime?
+  metadata          Json?
+  incident_id       String?
+  incident          Incident?          @relation(fields: [incident_id], references: [id], onDelete: SetNull)
+  createdAt         DateTime           @default(now()) @map("created_at")
+  updatedAt         DateTime           @updatedAt @map("updated_at")
+
+  @@index([pop_id, status])
+  @@index([host_mapping_id, status])
+  @@index([zabbix_problem_id])
+  @@index([incident_id])
+}
+
+model ProvisioningTask {
+  id                  String    @id @default(uuid())
+  business_id         String    @unique
+  customer_id         String
+  customer_service_id String?
+  action              String
+  status              String    @default("PENDING")
+  idempotency_key     String?   @unique
+  payload             Json?
+  error_message       String?
+  retry_count         Int       @default(0)
+  max_retries         Int       @default(3)
+  next_retry_at       DateTime?
+  locked_until        DateTime?
+  lease_token         String?   @db.Uuid
+  lease_heartbeat_at  DateTime?
+  completed_at        DateTime?
+  result_message      String?
+  execution_simulated Boolean   @default(false)
+  createdAt           DateTime  @default(now()) @map("created_at")
+  updatedAt           DateTime  @updatedAt @map("updated_at")
+
+  @@index([customer_id, status])
+  @@index([status, next_retry_at])
+}
+
+model Incident {
+  id                   String              @id @default(uuid())
+  business_id          String              @unique
+  title                String
+  severity             String
+  assigned_team        String?
+  status               String              @default("OPEN")
+  pop_id               String?
+  pop                  Pop?                @relation(fields: [pop_id], references: [id], onDelete: SetNull)
+  ticket_id            String?
+  ticket               Ticket?             @relation(fields: [ticket_id], references: [id], onDelete: SetNull)
+  master_incident_id   String?
+  master_incident      Incident?           @relation("MasterChildIncidents", fields: [master_incident_id], references: [id], onDelete: SetNull)
+  child_incidents      Incident[]          @relation("MasterChildIncidents")
+  sla_policy_id        String?
+  sla_policy           SlaPolicy?          @relation(fields: [sla_policy_id], references: [id], onDelete: SetNull)
+  started_at           DateTime            @default(now())
+  acknowledged_at      DateTime?
+  restored_at          DateTime?
+  resolved_at          DateTime?
+  sla_breached         Boolean             @default(false)
+  root_cause           String?
+  resolution_summary   String?
+  createdAt            DateTime            @default(now()) @map("created_at")
+  updatedAt            DateTime            @updatedAt @map("updated_at")
+  monitoring_events    MonitoringEvent[]
+  network_alert_events NetworkAlertEvent[]
+
+  @@index([status, severity])
+  @@index([pop_id, status])
+  @@index([ticket_id])
+  @@index([master_incident_id, status])
+}
+
+model FieldJob {
+  id                String            @id @default(uuid())
+  business_id       String            @unique
+  ticket_id         String?
+  ticket            Ticket?           @relation(fields: [ticket_id], references: [id])
+  customer_id       String?
+  customer          Customer?         @relation(fields: [customer_id], references: [id])
+  area              String?
+  pop_id            String?
+  pop               Pop?              @relation(fields: [pop_id], references: [id])
+  technician_id     String?
+  technician        Technician?       @relation(fields: [technician_id], references: [id])
+  engineer_id       String?
+  engineer          Employee?         @relation("FieldJobEngineer", fields: [engineer_id], references: [id])
+  scheduled_at      DateTime?
+  status            FieldJobStatus    @default(PENDING)
+  materials         String?
+  notes             String?
+  work              String?
+  createdAt         DateTime          @default(now()) @map("created_at")
+  updatedAt         DateTime          @updatedAt @map("updated_at")
+  deletedAt         DateTime?         @map("deleted_at")
+  visits            FieldVisit[]
+  material_requests MaterialRequest[] @relation("FieldJobMaterialRequests")
+
+  @@index([ticket_id, status])
+  @@index([customer_id])
+  @@index([pop_id, status])
+  @@index([technician_id, status])
+  @@index([engineer_id])
+  @@index([scheduled_at])
+}
+
+model Technician {
+  id                  String                     @id @default(uuid())
+  employee_id         String?                    @unique
+  employee            Employee?                  @relation(fields: [employee_id], references: [id])
+  name                String
+  skill               String?
+  status              String?
+  createdAt           DateTime                   @default(now()) @map("created_at")
+  updatedAt           DateTime                   @updatedAt @map("updated_at")
+  field_jobs          FieldJob[]
+  visits              FieldVisit[]
+  connection_requests ConnectionRequest[]
+  material_ledger     TechnicianMaterialLedger[]
+}
+
+model TechnicianMaterialLedger {
+  id                String                            @id @default(uuid())
+  technician_id     String
+  technician        Technician                        @relation(fields: [technician_id], references: [id], onDelete: Cascade)
+  ticket_id         String?
+  ticket            Ticket?                           @relation(fields: [ticket_id], references: [id], onDelete: SetNull)
+  inventory_item_id String?
+  inventory_item    InventoryItem?                    @relation(fields: [inventory_item_id], references: [id], onDelete: SetNull)
+  stock_location_id String?
+  stock_location    StockLocation?                    @relation(fields: [stock_location_id], references: [id], onDelete: SetNull)
+  item_code         String
+  item_name         String
+  unit              String
+  quantity          Decimal                           @db.Decimal(12, 3)
+  serial_number     String?
+  transaction_type  TechnicianMaterialTransactionType
+  custody_status    AssetCustodyStatus
+  recorded_by_id    String?
+  recorded_by       Employee?                         @relation("TechnicianMaterialRecorder", fields: [recorded_by_id], references: [id], onDelete: SetNull)
+  idempotency_key   String?                           @unique
+  created_at        DateTime                          @default(now())
+
+  @@index([technician_id, item_code, created_at])
+  @@index([ticket_id, created_at])
+  @@index([inventory_item_id])
+  @@index([serial_number])
+}
+
+model ConnectionRequest {
+  id                        String                  @id @default(uuid())
+  business_id               String                  @unique
+  lead_id                   String                  @unique
+  lead                      Lead                    @relation(fields: [lead_id], references: [id], onDelete: Cascade)
+  requested_package_id      String?
+  requested_package_name    String?
+  installation_address      String
+  preferred_installation_at DateTime?
+  assigned_pop_id           String?
+  assigned_pop              Pop?                    @relation(fields: [assigned_pop_id], references: [id], onDelete: SetNull)
+  assigned_technician_id    String?
+  assigned_technician       Technician?             @relation(fields: [assigned_technician_id], references: [id], onDelete: SetNull)
+  workflow_status           ConnectionRequestStatus @default(RECEIVED)
+  installation_completed_at DateTime?
+  customer_service_id       String?                 @unique
+  customer_service          CustomerService?        @relation(fields: [customer_service_id], references: [id], onDelete: SetNull)
+  createdAt                 DateTime                @default(now()) @map("created_at")
+  updatedAt                 DateTime                @updatedAt @map("updated_at")
+
+  @@index([workflow_status, createdAt])
+  @@index([assigned_pop_id, workflow_status])
+  @@index([assigned_technician_id, workflow_status])
+}
+
+model FieldVisit {
+  id            String      @id @default(uuid())
+  field_job_id  String
+  field_job     FieldJob    @relation(fields: [field_job_id], references: [id])
+  technician_id String?
+  technician    Technician? @relation(fields: [technician_id], references: [id])
+  started_at    DateTime?
+  completed_at  DateTime?
+  outcome       String?
+  notes         String?
+  createdAt     DateTime    @default(now()) @map("created_at")
+  updatedAt     DateTime    @updatedAt @map("updated_at")
+
+  @@index([field_job_id, createdAt])
+  @@index([technician_id])
+}
+
+model MaterialRequest {
+  id                String                 @id @default(uuid())
+  business_id       String                 @unique
+  inventory_item_id String
+  inventory_item    InventoryItem          @relation(fields: [inventory_item_id], references: [id])
+  quantity          Int                    @default(1)
+  requested_by_id   String?
+  requester         Employee?              @relation("MaterialRequestRequester", fields: [requested_by_id], references: [id])
+  ticket_id         String?
+  ticket            Ticket?                @relation("TicketMaterialRequests", fields: [ticket_id], references: [id])
+  field_job_id      String?
+  field_job         FieldJob?              @relation("FieldJobMaterialRequests", fields: [field_job_id], references: [id])
+  stock_location_id String?
+  stock_location    StockLocation?         @relation(fields: [stock_location_id], references: [id])
+  status            MaterialRequestStatus  @default(REQUESTED)
+  approved_by_id    String?
+  approver          Employee?              @relation("MaterialRequestApprover", fields: [approved_by_id], references: [id])
+  issued_by_id      String?
+  issuer            Employee?              @relation("MaterialRequestIssuer", fields: [issued_by_id], references: [id])
+  createdAt         DateTime               @default(now()) @map("created_at")
+  updatedAt         DateTime               @updatedAt @map("updated_at")
+  reservations      InventoryReservation[]
+
+  @@index([ticket_id, status])
+  @@index([field_job_id, status])
+  @@index([inventory_item_id])
+  @@index([stock_location_id])
+}
+
+model StockLocation {
+  id                   String                     @id @default(uuid())
+  name                 String
+  code                 String?                    @unique
+  createdAt            DateTime                   @default(now()) @map("created_at")
+  updatedAt            DateTime                   @updatedAt @map("updated_at")
+  inventory            InventoryItem[]
+  technician_materials TechnicianMaterialLedger[]
+  material_requests    MaterialRequest[]
+  transactions         InventoryTransaction[]
+  stock_rows           InventoryStock[]
+  reservations         InventoryReservation[]
+  transfers_from       InventoryTransfer[]        @relation("TransferFromLocation")
+  transfers_to         InventoryTransfer[]        @relation("TransferToLocation")
+
+  @@index([code])
+}
+
+model InventoryItem {
+  id                   String                     @id @default(uuid())
+  business_id          String                     @unique
+  name                 String
+  category             String?
+  sku                  String?                    @unique
+  unit_of_measure      String?
+  quantity             Int                        @default(0)
+  available            Int                        @default(0)
+  reserved             Int                        @default(0)
+  minimum_level        Int                        @default(0)
+  status               InventoryStatus            @default(IN_STOCK)
+  stock_location_id    String?
+  stock_location       StockLocation?             @relation(fields: [stock_location_id], references: [id])
+  createdAt            DateTime                   @default(now()) @map("created_at")
+  updatedAt            DateTime                   @updatedAt @map("updated_at")
+  deletedAt            DateTime?                  @map("deleted_at")
+  transactions         InventoryTransaction[]
+  material_requests    MaterialRequest[]
+  stock_rows           InventoryStock[]
+  reservations         InventoryReservation[]
+  transfers            InventoryTransfer[]
+  onus                 OnuDevice[]
+  technician_materials TechnicianMaterialLedger[]
+  purchase_order_lines PurchaseOrderLine[]
+
+  @@index([status, quantity])
+  @@index([stock_location_id])
+}
+
+model InventoryTransaction {
+  id                String                @id @default(uuid())
+  item              InventoryItem         @relation(fields: [item_id], references: [id])
+  item_id           String
+  movement          InventoryMovementType
+  quantity          Int
+  quantity_before   Int?
+  quantity_after    Int?
+  stock_location_id String?
+  stock_location    StockLocation?        @relation(fields: [stock_location_id], references: [id])
+  employee_id       String?
+  employee          Employee?             @relation(fields: [employee_id], references: [id])
+  reference_id      String?
+  notes             String?
+  createdAt         DateTime              @default(now()) @map("created_at")
+
+  @@index([item_id, createdAt])
+  @@index([stock_location_id, createdAt])
+  @@index([employee_id])
+  @@index([reference_id])
+}
+
+model InventoryStock {
+  id                String        @id @default(uuid())
+  business_id       String        @unique
+  inventory_item    InventoryItem @relation(fields: [inventory_item_id], references: [id])
+  inventory_item_id String
+  stock_location    StockLocation @relation(fields: [stock_location_id], references: [id])
+  stock_location_id String
+  on_hand           Int           @default(0)
+  reserved          Int           @default(0)
+  minimum_level     Int           @default(0)
+  active            Boolean       @default(true)
+  createdAt         DateTime      @default(now()) @map("created_at")
+  updatedAt         DateTime      @updatedAt @map("updated_at")
+
+  @@unique([inventory_item_id, stock_location_id])
+  @@index([inventory_item_id])
+  @@index([stock_location_id])
+  @@index([active, on_hand])
+}
+
+model InventoryReservation {
+  id                  String          @id @default(uuid())
+  business_id         String          @unique
+  material_request    MaterialRequest @relation(fields: [material_request_id], references: [id])
+  material_request_id String
+  inventory_item      InventoryItem   @relation(fields: [inventory_item_id], references: [id])
+  inventory_item_id   String
+  stock_location      StockLocation   @relation(fields: [stock_location_id], references: [id])
+  stock_location_id   String
+  quantity            Int
+  status              String          @default("ACTIVE")
+  created_by_id       String?
+  created_by          Employee?       @relation("InventoryReservationCreator", fields: [created_by_id], references: [id])
+  released_by_id      String?
+  released_by         Employee?       @relation("InventoryReservationReleaser", fields: [released_by_id], references: [id])
+  createdAt           DateTime        @default(now()) @map("created_at")
+  updatedAt           DateTime        @updatedAt @map("updated_at")
+
+  @@index([material_request_id, status])
+  @@index([inventory_item_id, stock_location_id, status])
+}
+
+model InventoryTransfer {
+  id                String        @id @default(uuid())
+  business_id       String        @unique
+  inventory_item    InventoryItem @relation(fields: [inventory_item_id], references: [id])
+  inventory_item_id String
+  from_location     StockLocation @relation("TransferFromLocation", fields: [from_location_id], references: [id])
+  from_location_id  String
+  to_location       StockLocation @relation("TransferToLocation", fields: [to_location_id], references: [id])
+  to_location_id    String
+  quantity          Int
+  status            String        @default("COMPLETED")
+  reason            String?
+  moved_by_id       String?
+  moved_by          Employee?     @relation("InventoryTransferMover", fields: [moved_by_id], references: [id])
+  createdAt         DateTime      @default(now()) @map("created_at")
+  updatedAt         DateTime      @updatedAt @map("updated_at")
+
+  @@index([inventory_item_id])
+  @@index([from_location_id, createdAt])
+  @@index([to_location_id, createdAt])
+}
+
+model Subscription {
+  id                   String              @id @default(uuid())
+  customer             Customer            @relation(fields: [customer_id], references: [id])
+  customer_id          String
+  website_package_id   String?
+  website_package      WebsitePackage?     @relation(fields: [website_package_id], references: [id])
+  package_name         String
+  billing_cycle        String?
+  status               String?             @default("ACTIVE")
+  start_date           DateTime?
+  expire_date          DateTime?           @db.Date
+  original_expire_date DateTime?           @db.Date
+  grace_period_days    Int                 @default(0)
+  createdAt            DateTime            @default(now()) @map("created_at")
+  updatedAt            DateTime            @updatedAt @map("updated_at")
+  invoices             Invoice[]
+  radius_entitlements  RadiusEntitlement[]
+  customer_services    CustomerService[]
+
+  @@index([customer_id, status])
+  @@index([website_package_id])
+}
+
+model Invoice {
+  id                      String                 @id @default(uuid())
+  business_id             String                 @unique
+  customer                Customer               @relation(fields: [customer_id], references: [id])
+  customer_id             String
+  subscription_id         String?
+  subscription            Subscription?          @relation(fields: [subscription_id], references: [id])
+  period                  String?
+  amount                  Decimal
+  discount                Decimal?               @default(0)
+  adjustment              Decimal                @default(0)
+  taxable_amount          Decimal                @default(0)
+  sd_amount               Decimal                @default(0)
+  vat_amount              Decimal                @default(0)
+  levy_amount             Decimal                @default(0)
+  tax_amount              Decimal                @default(0)
+  total                   Decimal
+  due_date                DateTime?
+  status                  InvoiceStatus          @default(DUE)
+  tax_profile_id          String?
+  tax_profile             TaxProfile?            @relation(fields: [tax_profile_id], references: [id])
+  tax_pricing_mode        String?
+  fiscal_year             String?
+  tax_invoice_number      String?                @unique
+  tax_snapshot            Json?
+  tax_issued_at           DateTime?
+  buyer_name              String?
+  buyer_tin               String?
+  buyer_bin               String?
+  buyer_address           String?
+  billing_period_snapshot String?
+  service_snapshot        Json?
+  createdAt               DateTime               @default(now()) @map("created_at")
+  updatedAt               DateTime               @updatedAt @map("updated_at")
+  items                   InvoiceItem[]
+  payments                Payment[]
+  payment_intents         PaymentIntent[]
+  payment_allocations     PaymentAllocation[]
+  suspension_events       SuspensionEvent[]
+  reconnection_events     ReconnectionEvent[]
+  status_history          InvoiceStatusHistory[]
+  credit_notes            CreditNote[]
+
+  @@index([customer_id, status])
+  @@index([subscription_id])
+  @@index([status, due_date])
+  @@index([tax_profile_id, fiscal_year])
+}
+
+model InvoiceItem {
+  id               String   @id @default(uuid())
+  invoice          Invoice  @relation(fields: [invoice_id], references: [id])
+  invoice_id       String
+  description      String
+  amount           Decimal
+  taxable_amount   Decimal  @default(0)
+  sd_amount        Decimal  @default(0)
+  vat_amount       Decimal  @default(0)
+  levy_amount      Decimal  @default(0)
+  tax_amount       Decimal  @default(0)
+  tax_pricing_mode String?
+  tax_snapshot     Json?
+  createdAt        DateTime @default(now()) @map("created_at")
+
+  @@index([invoice_id])
+}
+
+model TaxProfile {
+  id                 String                  @id @default(uuid())
+  business_id        String                  @unique
+  name               String
+  legal_name         String?
+  registered_address String?
+  bin_number         String?
+  vat_rate           Decimal                 @default(0) @db.Decimal(9, 6)
+  sd_rate            Decimal                 @default(0) @db.Decimal(9, 6)
+  levy_rate          Decimal                 @default(0) @db.Decimal(9, 6)
+  vat_on_sd          Boolean                 @default(true)
+  invoice_prefix     String                  @default("TAX")
+  active             Boolean                 @default(true)
+  createdAt          DateTime                @default(now()) @map("created_at")
+  updatedAt          DateTime                @updatedAt @map("updated_at")
+  invoices           Invoice[]
+  fiscal_sequences   FiscalInvoiceSequence[]
+
+  @@index([active, name])
+}
+
+model FiscalInvoiceSequence {
+  id                      String     @id @default(uuid())
+  tax_profile_id          String
+  tax_profile             TaxProfile @relation(fields: [tax_profile_id], references: [id])
+  fiscal_year             String
+  prefix                  String
+  next_number             BigInt     @default(1)
+  credit_note_next_number BigInt     @default(1)
+  createdAt               DateTime   @default(now()) @map("created_at")
+  updatedAt               DateTime   @updatedAt @map("updated_at")
+
+  @@unique([tax_profile_id, fiscal_year])
+}
+
+model CreditNote {
+  id                          String   @id @default(uuid())
+  invoice_id                  String
+  invoice                     Invoice  @relation(fields: [invoice_id], references: [id], onDelete: Restrict)
+  credit_note_number          String   @unique
+  fiscal_year                 String
+  reason                      String
+  adjustment_amount           Decimal  @db.Decimal(18, 2)
+  original_tax_invoice_number String
+  tax_snapshot                Json?
+  created_by_employee_id      String?
+  created_at                  DateTime @default(now())
+
+  @@index([invoice_id, created_at])
+  @@index([fiscal_year, credit_note_number])
+}
+
+model Payment {
+  id             String              @id @default(uuid())
+  business_id    String              @unique
+  invoice        Invoice?            @relation(fields: [invoice_id], references: [id])
+  invoice_id     String?
+  customer_id    String
+  customer       Customer            @relation(fields: [customer_id], references: [id])
+  amount         Decimal
+  method         String?
+  reference      String?
+  status         PaymentStatus       @default(PENDING)
+  paid_at        DateTime?
+  createdAt      DateTime            @default(now()) @map("created_at")
+  allocations    PaymentAllocation[]
+  payment_intent PaymentIntent?
+
+  @@index([customer_id, status])
+  @@index([invoice_id])
+  @@index([createdAt])
+}
+
+model PaymentIntent {
+  id                     String                 @id @default(uuid())
+  business_id            String                 @unique
+  customer_id            String
+  customer               Customer               @relation(fields: [customer_id], references: [id], onDelete: Cascade)
+  customer_service_id    String
+  customer_service       CustomerService        @relation(fields: [customer_service_id], references: [id], onDelete: Cascade)
+  invoice_id             String?
+  invoice                Invoice?               @relation(fields: [invoice_id], references: [id], onDelete: SetNull)
+  payment_id             String?                @unique
+  payment                Payment?               @relation(fields: [payment_id], references: [id], onDelete: SetNull)
+  provider               PaymentGatewayProvider
+  amount                 Decimal
+  currency               String                 @default("BDT")
+  gateway_transaction_id String?                @unique
+  gateway_payment_id     String?                @unique
+  idempotency_key        String                 @unique
+  status                 PaymentIntentStatus    @default(INITIATED)
+  reconciliation_reason  String?                @db.Text
+  provider_checked_at    DateTime?
+  duration_days          Int                    @default(30)
+  duration_months        Int                    @default(1)
+  raw_webhook_payload    Json?
+  redirect_url           String?
+  gateway_challenge      String?
+  verified_at            DateTime?
+  createdAt              DateTime               @default(now()) @map("created_at")
+  updatedAt              DateTime               @updatedAt @map("updated_at")
+
+  @@index([provider, gateway_transaction_id])
+  @@index([customer_service_id, status])
+  @@index([invoice_id, status])
+  @@index([status, createdAt])
+  @@index([status, provider_checked_at])
+}
+
+model PaymentAllocation {
+  id         String   @id @default(uuid())
+  payment    Payment  @relation(fields: [payment_id], references: [id])
+  payment_id String
+  invoice_id String
+  invoice    Invoice  @relation(fields: [invoice_id], references: [id])
+  amount     Decimal
+  note       String?
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  @@unique([payment_id, invoice_id])
+  @@index([invoice_id])
+}
+
+model BillingCycle {
+  id            String   @id @default(uuid())
+  name          String
+  interval_days Int
+  active        Boolean  @default(true)
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+}
+
+model SuspensionEvent {
+  id         String   @id @default(uuid())
+  invoice    Invoice  @relation(fields: [invoice_id], references: [id])
+  invoice_id String
+  reason     String?
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  @@index([invoice_id, createdAt])
+}
+
+model ReconnectionEvent {
+  id         String   @id @default(uuid())
+  invoice    Invoice  @relation(fields: [invoice_id], references: [id])
+  invoice_id String
+  reason     String?
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  @@index([invoice_id, createdAt])
+}
+
+model InvoiceStatusHistory {
+  id         String        @id @default(uuid())
+  invoice_id String
+  invoice    Invoice       @relation(fields: [invoice_id], references: [id])
+  status     InvoiceStatus
+  reason     String?
+  createdAt  DateTime      @default(now()) @map("created_at")
+
+  @@index([invoice_id, createdAt])
+}
+
+model RadiusProfile {
+  id                String              @id @default(uuid())
+  business_id       String              @unique
+  name              String              @unique
+  service_class     String?
+  bandwidth_profile String?
+  session_timeout   Int?
+  ip_pool           String?
+  vendor_attributes Json?
+  status            String              @default("ACTIVE")
+  createdAt         DateTime            @default(now()) @map("created_at")
+  updatedAt         DateTime            @updatedAt @map("updated_at")
+  users             RadiusUser[]
+  entitlements      RadiusEntitlement[]
+
+  @@index([status, name])
+}
+
+model RadiusUser {
+  id                String                   @id @default(uuid())
+  business_id       String                   @unique
+  customer          Customer?                @relation(fields: [customer_id], references: [id])
+  customer_id       String?
+  username          String                   @unique
+  full_name         String?
+  password_hash     String?
+  status            String                   @default("PENDING")
+  radius_profile    RadiusProfile?           @relation(fields: [radius_profile_id], references: [id])
+  radius_profile_id String?
+  last_auth_at      DateTime?
+  createdAt         DateTime                 @default(now()) @map("created_at")
+  updatedAt         DateTime                 @updatedAt @map("updated_at")
+  deletedAt         DateTime?                @map("deleted_at")
+  entitlements      RadiusEntitlement[]
+  accounting        RadiusAccountingRecord[]
+  sessions          RadiusAccountSession[]
+
+  @@index([customer_id, status])
+  @@index([status, username])
+}
+
+model NasDevice {
+  id                      String                   @id @default(uuid())
+  business_id             String                   @unique
+  identifier              String                   @unique
+  name                    String
+  host                    String?
+  vendor                  String                   @default("MIKROTIK")
+  status                  String                   @default("ACTIVE")
+  enabled                 Boolean                  @default(true)
+  shared_secret_hash      String?
+  shared_secret_encrypted String?
+  secret_reference        String?
+  createdAt               DateTime                 @default(now()) @map("created_at")
+  updatedAt               DateTime                 @updatedAt @map("updated_at")
+  accounting              RadiusAccountingRecord[]
+  sessions                RadiusAccountSession[]
+  command_logs            NasCommandLog[]
+
+  @@index([status, enabled])
+}
+
+model NasCommandLog {
+  id             String     @id @default(uuid())
+  nas_device_id  String?
+  nas_device     NasDevice? @relation(fields: [nas_device_id], references: [id], onDelete: SetNull)
+  nas_identifier String
+  action         String
+  session_id     String?
+  status         String     @default("PENDING")
+  attempt_count  Int        @default(0)
+  max_attempts   Int        @default(3)
+  last_error     String?
+  result         Json?
+  createdAt      DateTime   @default(now()) @map("created_at")
+  updatedAt      DateTime   @updatedAt @map("updated_at")
+  resolved_at    DateTime?
+
+  @@index([status, createdAt])
+  @@index([nas_device_id, createdAt])
+}
+
+model RadiusEntitlement {
+  id                    String           @id @default(uuid())
+  business_id           String           @unique
+  customer              Customer?        @relation(fields: [customer_id], references: [id])
+  customer_id           String?
+  customer_service      CustomerService? @relation(fields: [customer_service_id], references: [id])
+  customer_service_id   String?
+  subscription          Subscription?    @relation(fields: [subscription_id], references: [id])
+  subscription_id       String?
+  radius_user           RadiusUser?      @relation(fields: [radius_user_id], references: [id])
+  radius_user_id        String?
+  radius_profile        RadiusProfile?   @relation(fields: [radius_profile_id], references: [id])
+  radius_profile_id     String?
+  prefix_allocation_id  String?
+  prefix_allocation     IpPrefixBlock?   @relation(fields: [prefix_allocation_id], references: [id], onDelete: SetNull)
+  framed_ip_address     String?
+  framed_ipv6_prefix    String?
+  delegated_ipv6_prefix String?
+  radius_pool_name      String?
+  state                 String           @default("PENDING")
+  reason                String?
+  effective_from        DateTime?
+  effective_until       DateTime?
+  createdAt             DateTime         @default(now()) @map("created_at")
+  updatedAt             DateTime         @updatedAt @map("updated_at")
+
+  @@index([customer_id, state])
+  @@index([radius_user_id, state])
+  @@index([subscription_id, state])
+  @@index([prefix_allocation_id])
+}
+
+model RadiusAccountSession {
+  id               String     @id @default(uuid())
+  business_id      String     @unique
+  session_id       String     @unique
+  radius_user      RadiusUser @relation(fields: [radius_user_id], references: [id])
+  radius_user_id   String
+  nas_device       NasDevice? @relation(fields: [nas_device_id], references: [id])
+  nas_device_id    String?
+  framed_ip        String?
+  state            String     @default("STARTED")
+  started_at       DateTime?
+  stopped_at       DateTime?
+  duration_seconds Int?
+  createdAt        DateTime   @default(now()) @map("created_at")
+  updatedAt        DateTime   @updatedAt @map("updated_at")
+
+  @@index([radius_user_id, state])
+  @@index([nas_device_id, started_at])
+}
+
+model RadiusAccountingRecord {
+  id               String     @id @default(uuid())
+  business_id      String     @unique
+  acct_unique_id   String?    @unique
+  session_id       String?
+  radius_user      RadiusUser @relation(fields: [radius_user_id], references: [id])
+  radius_user_id   String
+  nas_device       NasDevice? @relation(fields: [nas_device_id], references: [id])
+  nas_device_id    String?
+  record_type      String     @default("START")
+  start_time       DateTime?
+  stop_time        DateTime?
+  duration_seconds Int?
+  bytes_in         BigInt?
+  bytes_out        BigInt?
+  framed_ip        String?
+  terminate_cause  String?
+  metadata         Json?
+  createdAt        DateTime   @default(now()) @map("created_at")
+  updatedAt        DateTime   @updatedAt @map("updated_at")
+
+  @@index([radius_user_id, start_time])
+  @@index([nas_device_id, record_type])
+}
+
+model WebsitePackage {
+  id                String                @id @default(uuid())
+  business_id       String                @unique
+  name              String
+  tier              String?
+  price             Decimal?
+  speed             String?
+  features          String[]
+  popular           Boolean               @default(false)
+  active            Boolean               @default(true)
+  createdAt         DateTime              @default(now()) @map("created_at")
+  updatedAt         DateTime              @updatedAt @map("updated_at")
+  customer_packages CustomerPackage[]
+  subscriptions     Subscription[]
+  campaigns         Campaign[]
+  offers            Offer[]
+  website_campaigns WebsiteCampaign[]
+  website_offers    WebsiteOffer[]
+  reseller_rates    ResellerPackageRate[]
+
+  @@index([tier, active])
+}
+
+model WebsiteCampaign {
+  id                 String          @id @default(uuid())
+  business_id        String          @unique
+  name               String
+  target             String?
+  package_name       String?
+  website_package_id String?
+  website_package    WebsitePackage? @relation(fields: [website_package_id], references: [id])
+  discount           Decimal?
+  start_date         DateTime?
+  end_date           DateTime?
+  status             CampaignStatus  @default(DRAFT)
+  active             Boolean         @default(false)
+  createdAt          DateTime        @default(now()) @map("created_at")
+  updatedAt          DateTime        @updatedAt @map("updated_at")
+
+  @@index([status, active, start_date, end_date])
+  @@index([website_package_id])
+}
+
+model WebsiteOffer {
+  id                 String          @id @default(uuid())
+  business_id        String          @unique
+  name               String
+  target             String?
+  package_name       String?
+  website_package_id String?
+  website_package    WebsitePackage? @relation(fields: [website_package_id], references: [id])
+  discount           Decimal?
+  start_date         DateTime?
+  end_date           DateTime?
+  status             CampaignStatus  @default(DRAFT)
+  active             Boolean         @default(false)
+  createdAt          DateTime        @default(now()) @map("created_at")
+  updatedAt          DateTime        @updatedAt @map("updated_at")
+
+  @@index([status, active, start_date, end_date])
+  @@index([website_package_id])
+}
+
+model CoverageArea {
+  id        String         @id @default(uuid())
+  name      String
+  status    CoverageStatus @default(ACTIVE)
+  area_type String?
+  region    String?
+  notes     String?
+  createdAt DateTime       @default(now()) @map("created_at")
+  updatedAt DateTime       @updatedAt @map("updated_at")
+
+  @@index([name, status])
+  @@index([region, status])
+}
+
+model WebsiteBanner {
+  id        String        @id @default(uuid())
+  title     String
+  subtitle  String?
+  cta_label String?
+  link_url  String?
+  status    WebsiteStatus @default(DRAFT)
+  createdAt DateTime      @default(now()) @map("created_at")
+  updatedAt DateTime      @updatedAt @map("updated_at")
+}
+
+model Testimonial {
+  id            String        @id @default(uuid())
+  customer_name String
+  quote         String
+  company       String?
+  status        WebsiteStatus @default(DRAFT)
+  createdAt     DateTime      @default(now()) @map("created_at")
+  updatedAt     DateTime      @updatedAt @map("updated_at")
+}
+
+model Faq {
+  id        String        @id @default(uuid())
+  question  String
+  answer    String
+  status    WebsiteStatus @default(DRAFT)
+  createdAt DateTime      @default(now()) @map("created_at")
+  updatedAt DateTime      @updatedAt @map("updated_at")
+}
+
+model Announcement {
+  id           String        @id @default(uuid())
+  title        String
+  body         String
+  status       WebsiteStatus @default(DRAFT)
+  published_at DateTime?
+  createdAt    DateTime      @default(now()) @map("created_at")
+  updatedAt    DateTime      @updatedAt @map("updated_at")
+}
+
+model WebsiteSetting {
+  id          String   @id @default(uuid())
+  key         String   @unique
+  value       String?
+  description String?
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+}
+
+model AuditLog {
+  id          String      @id @default(uuid())
+  actor_id    String?
+  actor_name  String?
+  actor       Employee?   @relation(fields: [actor_id], references: [id])
+  action      AuditAction
+  module      String
+  entity_type String
+  entity_id   String?
+  old_value   Json?
+  new_value   Json?
+  ip_address  String?
+  user_agent  String?
+  reason      String?
+  createdAt   DateTime    @default(now()) @map("created_at")
+
+  @@index([actor_id, createdAt])
+  @@index([module, entity_type, entity_id])
+  @@index([action, createdAt])
+}
+
+model FiberRoute {
+  id                 String   @id @default(uuid())
+  business_id        String   @unique
+  code               String   @unique
+  name               String
+  source_pop_id      String?
+  source_pop         Pop?     @relation("FiberRouteSourcePop", fields: [source_pop_id], references: [id], onDelete: SetNull)
+  destination_pop_id String?
+  destination_pop    Pop?     @relation("FiberRouteDestinationPop", fields: [destination_pop_id], references: [id], onDelete: SetNull)
+  geometry           Json
+  length_km          Float?
+  fiber_count        Int      @default(1)
+  status             String   @default("PLANNED")
+  notes              String?
+  created_by_id      String?
+  updated_by_id      String?
+  createdAt          DateTime @default(now()) @map("created_at")
+  updatedAt          DateTime @updatedAt @map("updated_at")
+
+  @@index([source_pop_id, status])
+  @@index([destination_pop_id, status])
+  @@index([status, name])
+}
+
+model Supplier {
+  id              String         @id @default(uuid())
+  business_id     String         @unique
+  code            String         @unique
+  name            String
+  contact_name    String?
+  email           String?
+  phone           String?
+  payment_terms   String?
+  lead_time_days  Int?
+  status          String         @default("ACTIVE")
+  notes           String?
+  createdAt       DateTime       @default(now()) @map("created_at")
+  updatedAt       DateTime       @updatedAt @map("updated_at")
+  purchase_orders PurchaseOrder[]
+
+  @@index([status, name])
+}
+
+model PurchaseOrder {
+  id             String              @id @default(uuid())
+  business_id    String              @unique
+  order_number   String              @unique
+  supplier_id    String
+  supplier       Supplier            @relation(fields: [supplier_id], references: [id], onDelete: Restrict)
+  status         String              @default("DRAFT")
+  currency       String              @default("BDT")
+  total_amount   Decimal             @default(0) @db.Decimal(14, 2)
+  expected_at    DateTime?
+  approved_by_id String?
+  created_by_id  String?
+  received_at    DateTime?
+  notes          String?
+  createdAt      DateTime            @default(now()) @map("created_at")
+  updatedAt      DateTime            @updatedAt @map("updated_at")
+  lines          PurchaseOrderLine[]
+
+  @@index([supplier_id, createdAt])
+  @@index([status, expected_at])
+}
+
+model PurchaseOrderLine {
+  id                String        @id @default(uuid())
+  purchase_order_id String
+  purchase_order    PurchaseOrder @relation(fields: [purchase_order_id], references: [id], onDelete: Cascade)
+  inventory_item_id String
+  inventory_item    InventoryItem @relation(fields: [inventory_item_id], references: [id], onDelete: Restrict)
+  quantity          Int
+  received_quantity Int           @default(0)
+  unit_cost         Decimal       @db.Decimal(14, 2)
+  createdAt         DateTime      @default(now()) @map("created_at")
+  updatedAt         DateTime      @updatedAt @map("updated_at")
+
+  @@unique([purchase_order_id, inventory_item_id])
+  @@index([inventory_item_id])
+}

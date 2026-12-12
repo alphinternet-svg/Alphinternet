@@ -1,0 +1,12 @@
+[Unit]
+Description=Run Alpha Network weekly isolated disaster-recovery restore verification
+
+[Timer]
+OnCalendar=Sun *-*-* 04:00:00
+Persistent=true
+RandomizedDelaySec=15m
+AccuracySec=1m
+Unit=alpha-dr-verify-weekly.service
+
+[Install]
+WantedBy=timers.target
