@@ -13,6 +13,7 @@
     "prisma:validate": "prisma validate",
     "prisma:migrate": "prisma migrate dev",
     "auth:bootstrap-admin": "tsx prisma/bootstrap-employee-admin.ts",
+    "auth:bootstrap-first-admin": "tsx prisma/bootstrap-first-admin.ts",
     "rbac:seed-isp-roles": "tsx prisma/seed-isp-role-templates.ts",
     "billing:enforce": "tsx src/jobs/run-billing-enforcement.ts",
     "tickets:sla:enforce": "tsx src/jobs/run-ticket-sla-enforcement.ts",
