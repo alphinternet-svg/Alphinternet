@@ -9,7 +9,7 @@ const coordinateSchema = z.tuple([
   z.number().finite().min(-180).max(180),
   z.number().finite().min(-90).max(90),
 ]);
-const routeInputSchema = z.object({
+const routeFieldsSchema = z.object({
   code: z.string().trim().min(2).max(64),
   name: z.string().trim().min(2).max(160),
   sourcePopId: z.string().trim().min(1).optional().nullable(),
@@ -22,12 +22,14 @@ const routeInputSchema = z.object({
   fiberCount: z.number().int().min(1).max(1728).default(1),
   status: z.enum(["PLANNED", "ACTIVE", "DAMAGED", "RETIRED"]).default("PLANNED"),
   notes: z.string().trim().max(5000).optional().nullable(),
-}).strict().refine((value) => !value.sourcePopId || value.sourcePopId !== value.destinationPopId, {
+}).strict();
+
+const routeInputSchema = routeFieldsSchema.refine((value) => !value.sourcePopId || value.sourcePopId !== value.destinationPopId, {
   message: "Source and destination POPs must be different.",
   path: ["destinationPopId"],
 });
 
-const routeUpdateSchema = routeInputSchema.partial().strict();
+const routeUpdateSchema = routeFieldsSchema.partial().strict();
 const router = Router();
 
 async function resolvePopId(value: string | null | undefined): Promise<string | null> {

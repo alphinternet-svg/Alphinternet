@@ -276,7 +276,7 @@ export async function creditResellerWallet(input: {
               "topup_payment_required",
             );
           }
-          await transaction.$queryRaw`
+          await transaction.$executeRaw`
             SELECT pg_advisory_xact_lock(hashtext(${input.referenceId}))
           `;
           const payments = await transaction.$queryRaw<
