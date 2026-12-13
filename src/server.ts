@@ -32,10 +32,28 @@ async function proxyBackendApi(request: Request): Promise<Response | undefined> 
     signal: request.signal,
   } as RequestInit);
 
+  // Fetch transparently decompresses Brotli/gzip responses. Do not forward the
+  // upstream encoding or length headers for the decoded response body.
+  const responseHeaders = new Headers(upstream.headers);
+  for (const header of [
+    "connection",
+    "content-encoding",
+    "content-length",
+    "keep-alive",
+    "proxy-authenticate",
+    "proxy-authorization",
+    "te",
+    "trailer",
+    "transfer-encoding",
+    "upgrade",
+  ]) {
+    responseHeaders.delete(header);
+  }
+
   return new Response(upstream.body, {
     status: upstream.status,
     statusText: upstream.statusText,
-    headers: upstream.headers,
+    headers: responseHeaders,
   });
 }
 
