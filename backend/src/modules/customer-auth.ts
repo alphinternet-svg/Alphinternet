@@ -95,7 +95,7 @@ function setCustomerSessionCookie(response: Response, token: string): void {
       "HttpOnly",
       "SameSite=Lax",
       `Max-Age=${env.SESSION_TTL_HOURS * 60 * 60}`,
-      ...(env.NODE_ENV === "production" ? ["Secure"] : []),
+      ...(env.NODE_ENV === "production" || env.NODE_ENV === "staging" ? ["Secure"] : []),
     ].join("; "),
   );
 }
@@ -109,7 +109,7 @@ function clearCustomerSessionCookie(response: Response): void {
       "HttpOnly",
       "SameSite=Lax",
       "Max-Age=0",
-      ...(env.NODE_ENV === "production" ? ["Secure"] : []),
+      ...(env.NODE_ENV === "production" || env.NODE_ENV === "staging" ? ["Secure"] : []),
     ].join("; "),
   );
 }

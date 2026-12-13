@@ -4,7 +4,7 @@ import { runScheduledLifecycleSweep } from "./modules/billing-grace.service.js";
 import { runOpticalTelemetrySweep } from "./modules/optical-telemetry-worker.js";
 import { startProvisioningWorker } from "./modules/provisioning-worker.js";
 
-const port = env.API_PORT;
+const port = Number(process.env.PORT ?? env.API_PORT);
 
 try {
   await assertProductionSafeguards();

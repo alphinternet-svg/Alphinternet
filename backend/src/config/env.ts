@@ -36,7 +36,7 @@ function isStrongZabbixWebhookSecret(secret: string): boolean {
 
 const envSchema = z
   .object({
-    NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
+    NODE_ENV: z.enum(["development", "test", "staging", "production"]).default("development"),
     REQUIRE_SHARED_REDIS_CACHE: z
       .enum(["true", "false"])
       .default(process.env.NODE_ENV === "production" ? "true" : "false")

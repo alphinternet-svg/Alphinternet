@@ -8,6 +8,36 @@ type ServerEntry = {
 };
 
 let serverEntryPromise: Promise<ServerEntry> | undefined;
+const backendApiOrigin = process.env["BACKEND_API_URL"]?.replace(/\/$/, "");
+
+async function proxyBackendApi(request: Request): Promise<Response | undefined> {
+  if (!backendApiOrigin) return undefined;
+  const incomingUrl = new URL(request.url);
+  if (incomingUrl.pathname !== "/api/v1" && !incomingUrl.pathname.startsWith("/api/v1/")) {
+    return undefined;
+  }
+
+  const targetUrl = new URL(`${incomingUrl.pathname}${incomingUrl.search}`, backendApiOrigin);
+  const headers = new Headers(request.headers);
+  headers.delete("connection");
+  headers.delete("content-length");
+  headers.delete("host");
+
+  const hasBody = request.method !== "GET" && request.method !== "HEAD";
+  const upstream = await fetch(targetUrl, {
+    method: request.method,
+    headers,
+    ...(hasBody && request.body ? { body: request.body, duplex: "half" } : {}),
+    redirect: "manual",
+    signal: request.signal,
+  } as RequestInit);
+
+  return new Response(upstream.body, {
+    status: upstream.status,
+    statusText: upstream.statusText,
+    headers: upstream.headers,
+  });
+}
 
 async function getServerEntry(): Promise<ServerEntry> {
   if (!serverEntryPromise) {
@@ -47,6 +77,9 @@ function isH3SwallowedErrorBody(body: string): boolean {
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      const proxiedResponse = await proxyBackendApi(request);
+      if (proxiedResponse) return proxiedResponse;
+
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       return await normalizeCatastrophicSsrResponse(response);

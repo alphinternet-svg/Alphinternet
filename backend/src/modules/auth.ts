@@ -33,7 +33,7 @@ const setEmployeePasswordSchema = z.object({
 const dummyPasswordHash = bcrypt.hashSync(randomBytes(32).toString("hex"), env.BCRYPT_ROUNDS);
 
 function cookieOptions() {
-  const secure = env.NODE_ENV === "production";
+  const secure = env.NODE_ENV === "production" || env.NODE_ENV === "staging";
   return [
     `${SESSION_COOKIE_NAME}=`,
     "Path=/",
@@ -45,7 +45,7 @@ function cookieOptions() {
 }
 
 function setSessionCookie(response: Response, token: string): void {
-  const secure = env.NODE_ENV === "production";
+  const secure = env.NODE_ENV === "production" || env.NODE_ENV === "staging";
   response.setHeader(
     "Set-Cookie",
     [

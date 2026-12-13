@@ -1,0 +1,71 @@
+databases:
+  - name: alphinternet-demo-db
+    databaseName: alpha_demo
+    user: alpha_demo
+    plan: free
+    region: singapore
+    postgresMajorVersion: "16"
+    ipAllowList: []
+
+services:
+  - type: web
+    name: alphinternet-demo-api
+    runtime: node
+    rootDir: backend
+    region: singapore
+    plan: free
+    buildCommand: npm ci && npx prisma generate && npm run build
+    startCommand: npx prisma migrate deploy && npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: staging
+      - key: DATABASE_URL
+        fromDatabase:
+          name: alphinternet-demo-db
+          property: connectionString
+      - key: AUTH_ALLOWED_ORIGINS
+        value: https://alphinternet-demo.onrender.com
+      - key: PAYMENT_CHECKOUT_CALLBACK_BASE_URL
+        value: https://alphinternet-demo.onrender.com/payments/return
+      - key: PAYMENT_WEBHOOK_BASE_URL
+        value: https://alphinternet-demo-api.onrender.com
+      - key: PAYMENT_GATEWAY_MODE
+        value: mock
+      - key: ZABBIX_WEBHOOK_SECRET
+        generateValue: true
+      - key: PAYMENT_WEBHOOK_SECRET
+        generateValue: true
+      - key: CUSTOMER_DATA_SOURCE
+        value: database
+      - key: BILLING_DATA_SOURCE
+        value: database
+      - key: EMPLOYEE_DATA_SOURCE
+        value: database
+      - key: INVENTORY_DATA_SOURCE
+        value: database
+      - key: RADIUS_DATA_SOURCE
+        value: database
+      - key: HARDWARE_PROVISIONING_MODE
+        value: dry-run
+      - key: RADIUS_COA_DATA_SOURCE
+        value: mock
+      - key: TELEMETRY_MODE
+        value: mock
+      - key: ENABLE_IN_PROCESS_SCHEDULER
+        value: "true"
+
+  - type: web
+    name: alphinternet-demo
+    runtime: node
+    region: singapore
+    plan: free
+    buildCommand: npm install --no-audit --no-fund && npm run build
+    startCommand: npm run start
+    healthCheckPath: /
+    envVars:
+      - key: BACKEND_API_URL
+        fromService:
+          type: web
+          name: alphinternet-demo-api
+          envVarKey: RENDER_EXTERNAL_URL

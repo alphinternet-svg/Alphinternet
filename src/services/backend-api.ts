@@ -2,6 +2,15 @@ const API_BASE_URL =
   import.meta.env["VITE_API_BASE_URL"] ??
   (import.meta.env.PROD ? "/api/v1" : "http://localhost:4000/api/v1");
 
+function getRequestBaseUrl() {
+  if (typeof window === "undefined" && !import.meta.env["VITE_API_BASE_URL"]) {
+    const backendApiOrigin =
+      typeof process === "undefined" ? undefined : process.env["BACKEND_API_URL"];
+    if (backendApiOrigin) return `${backendApiOrigin.replace(/\/$/, "")}/api/v1`;
+  }
+  return API_BASE_URL;
+}
+
 export type BackendEnvelope<T> = {
   data?: T;
   message?: string;
@@ -828,7 +837,7 @@ export type ResellerSubClientActivationResult = {
 };
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(`${API_BASE_URL}${path}`, {
+  const response = await fetch(`${getRequestBaseUrl()}${path}`, {
     ...init,
     credentials: "include",
     headers: {
@@ -888,7 +897,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 async function downloadPdf(path: string, fallbackFilename: string): Promise<string> {
-  const response = await fetch(`${API_BASE_URL}${path}`, {
+  const response = await fetch(`${getRequestBaseUrl()}${path}`, {
     credentials: "include",
     headers: { Accept: "application/pdf" },
   });
@@ -1941,5 +1950,5 @@ export function backendRequest<T>(path: string, init?: RequestInit): Promise<T> 
 }
 
 export function getApiBaseUrl() {
-  return API_BASE_URL;
+  return getRequestBaseUrl();
 }
